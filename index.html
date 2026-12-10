@@ -1,0 +1,4783 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trắc Nghiệm A320/A321 — Neon Edition</title>
+  <style>
+    :root {
+      /* === NEON DARK PALETTE (DEFAULT) === */
+      --bg-page: #070B14;
+      --bg-card: rgba(13, 20, 36, 0.88);
+      --bg-card-solid: #0D1424;
+      --bg-soft: rgba(20, 30, 52, 0.85);
+      --bg-option: rgba(17, 26, 46, 0.72);
+      --border-light: rgba(0, 240, 255, 0.16);
+      --border-medium: rgba(0, 240, 255, 0.30);
+
+      --text-main: #EAF4FF;
+      --text-secondary: #9DB3CE;
+      --text-muted: #6E85A3;
+
+      /* Primary Neon Accents */
+      --neon-cyan: #00F0FF;
+      --neon-purple: #B86BFF;
+      --accent-bg: rgba(0, 240, 255, 0.11);
+      --accent-border: rgba(0, 240, 255, 0.45);
+      --accent-text: #00F0FF;
+      --accent-glow: 0 0 18px rgba(0, 240, 255, 0.28);
+
+      /* Neon Green (Correct) */
+      --green-bg: rgba(0, 245, 160, 0.12);
+      --green-border: rgba(0, 245, 160, 0.55);
+      --green-text: #00F5A0;
+      --green-solid: #00D68F;
+      --green-glow: 0 0 14px rgba(0, 245, 160, 0.25);
+      --green-flash-shadow: 0 0 0 2px rgba(0, 245, 160, 0.85), 0 0 22px rgba(0, 245, 160, 0.48);
+
+      /* Neon Red (Wrong) */
+      --red-bg: rgba(255, 77, 109, 0.13);
+      --red-border: rgba(255, 77, 109, 0.58);
+      --red-text: #FF6B85;
+      --red-solid: #FF4D6D;
+      --red-glow: 0 0 14px rgba(255, 77, 109, 0.25);
+
+      /* Neon Amber (Selected / Ungraded) */
+      --yellow-bg: rgba(255, 209, 102, 0.14);
+      --yellow-border: rgba(255, 209, 102, 0.62);
+      --yellow-text: #FFD166;
+
+      /* Neutral Unanswered Cell */
+      --gray-cell-bg: rgba(24, 35, 58, 0.9);
+      --gray-cell-border: rgba(110, 133, 163, 0.28);
+      --gray-cell-text: #8EA4C0;
+
+      /* Explanation Box */
+      --exp-bg: rgba(0, 245, 160, 0.07);
+      --exp-border: rgba(0, 245, 160, 0.28);
+      --exp-wrong-bg: rgba(255, 77, 109, 0.08);
+      --exp-wrong-border: rgba(255, 77, 109, 0.30);
+      --exp-unans-bg: rgba(184, 107, 255, 0.09);
+      --exp-unans-border: rgba(184, 107, 255, 0.34);
+
+      --grid-line: rgba(0, 240, 255, 0.035);
+      --radius-lg: 16px;
+      --radius-md: 11px;
+      --radius-sm: 8px;
+      --shadow-card: 0 8px 28px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+      --shadow-sidebar: 0 10px 34px rgba(0, 0, 0, 0.55), 0 0 24px rgba(0, 240, 255, 0.08);
+      --sidebar-width: 344px;
+    }
+
+    /* Optional Light Mode */
+    [data-theme="light"] {
+      --bg-page: #F5F6FA;
+      --bg-card: rgba(255, 255, 255, 0.96);
+      --bg-card-solid: #FFFFFF;
+      --bg-soft: #EEF0F6;
+      --bg-option: #FAFBFE;
+      --border-light: #E2E6F0;
+      --border-medium: #CBD2E1;
+
+      --text-main: #1E2430;
+      --text-secondary: #535E72;
+      --text-muted: #7C879C;
+
+      --neon-cyan: #0088CC;
+      --neon-purple: #6F5CA8;
+      --accent-bg: #EFEBF9;
+      --accent-border: #C4B5E8;
+      --accent-text: #5E45A6;
+      --accent-glow: 0 4px 14px rgba(111, 92, 168, 0.16);
+
+      --green-bg: #E6F7ED;
+      --green-border: #7AD09B;
+      --green-text: #166534;
+      --green-solid: #22A055;
+      --green-glow: none;
+      --green-flash-shadow: 0 0 0 3px rgba(34, 160, 85, 0.42), 0 0 14px rgba(34, 160, 85, 0.25);
+
+      --red-bg: #FDECEC;
+      --red-border: #EF9A9A;
+      --red-text: #A61D24;
+      --red-solid: #DC3545;
+      --red-glow: none;
+
+      --yellow-bg: #FFF6D6;
+      --yellow-border: #E8C55B;
+      --yellow-text: #855E00;
+
+      --gray-cell-bg: #ECEEF4;
+      --gray-cell-border: #D5D9E4;
+      --gray-cell-text: #5B6476;
+
+      --exp-bg: #F1FAF4;
+      --exp-border: #BCE3C9;
+      --exp-wrong-bg: #FEF3F3;
+      --exp-wrong-border: #F3C4C4;
+      --exp-unans-bg: #F5F2FC;
+      --exp-unans-border: #D8CEF0;
+
+      --grid-line: rgba(94, 69, 166, 0.03);
+      --shadow-card: 0 4px 16px rgba(30, 36, 48, 0.05);
+      --shadow-sidebar: 0 6px 24px rgba(30, 36, 48, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.6;
+      font-size: 15px;
+      min-height: 100vh;
+      position: relative;
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(0, 240, 255, 0.06) 0%, transparent 38%),
+        radial-gradient(circle at 86% 88%, rgba(184, 107, 255, 0.07) 0%, transparent 40%),
+        linear-gradient(var(--grid-line) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 34px 34px, 34px 34px;
+      background-attachment: fixed;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        radial-gradient(circle at 14% 12%, rgba(0, 240, 255, 0.13) 0%, transparent 42%),
+        radial-gradient(circle at 86% 85%, rgba(184, 107, 255, 0.14) 0%, transparent 44%),
+        radial-gradient(circle at 52% 46%, rgba(0, 240, 255, 0.03) 0%, transparent 52%);
+      opacity: 0.55;
+      will-change: opacity, transform;
+      animation: neonBreathingGlow 9s ease-in-out infinite alternate;
+    }
+
+    @keyframes neonBreathingGlow {
+      0% {
+        opacity: 0.42;
+        transform: scale(1);
+      }
+      100% {
+        opacity: 0.92;
+        transform: scale(1.035);
+      }
+    }
+
+    [data-theme="light"] body {
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(111, 92, 168, 0.06) 0%, transparent 40%),
+        radial-gradient(circle at 88% 90%, rgba(0, 136, 204, 0.05) 0%, transparent 40%);
+    }
+
+    [data-theme="light"] body::before {
+      opacity: 0;
+      animation: none;
+    }
+
+    /* Confetti Canvas Overlay */
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 999;
+    }
+
+    /* Main Layout: Content Left + Fixed Sidebar Right */
+    .app-layout {
+      position: relative;
+      z-index: 1;
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 24px 24px 72px;
+      padding-right: calc(var(--sidebar-width) + 42px);
+    }
+
+    /* Top Header Card */
+    .quiz-header {
+      background: var(--bg-card);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 20px 24px 18px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .quiz-header::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 200%;
+      height: 2.5px;
+      background: linear-gradient(
+        90deg,
+        var(--neon-cyan) 0%,
+        var(--neon-purple) 25%,
+        var(--neon-cyan) 50%,
+        var(--neon-purple) 75%,
+        var(--neon-cyan) 100%
+      );
+      opacity: 0.92;
+      will-change: transform;
+      animation: headerGradientFlow 7.5s linear infinite;
+    }
+
+    @keyframes headerGradientFlow {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .quiz-header-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .quiz-title-group h1 {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      margin-bottom: 3px;
+      background: linear-gradient(90deg, #FFFFFF 0%, var(--neon-cyan) 55%, var(--neon-purple) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    [data-theme="light"] .quiz-title-group h1 {
+      background: linear-gradient(90deg, #1E2430 0%, #5E45A6 65%, #0088CC 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .quiz-subtitle {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+    }
+
+    .header-top-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .scope-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12.6px;
+      font-weight: 600;
+      background: var(--accent-bg);
+      color: var(--accent-text);
+      border: 1px solid var(--accent-border);
+      white-space: nowrap;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .theme-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      background: var(--bg-soft);
+      color: var(--text-main);
+      border: 1px solid var(--border-medium);
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .theme-btn:hover {
+      border-color: var(--neon-cyan);
+      box-shadow: var(--accent-glow);
+    }
+
+    .theme-btn:active {
+      transform: scale(0.96);
+    }
+
+    .quiz-header-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 16px;
+      padding-top: 13px;
+      border-top: 1px solid var(--border-light);
+    }
+
+    .header-control-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px 18px;
+    }
+
+    /* Mode Segmented Switcher */
+    .mode-switcher {
+      display: inline-grid;
+      grid-template-columns: auto auto;
+      gap: 4px;
+      background: var(--bg-soft);
+      padding: 4px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-light);
+    }
+
+    .mode-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 13.3px;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: all 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .mode-btn.active {
+      background: linear-gradient(135deg, rgba(0, 240, 255, 0.20), rgba(184, 107, 255, 0.22));
+      color: var(--neon-cyan);
+      border: 1px solid var(--accent-border);
+      box-shadow: 0 0 12px rgba(0, 240, 255, 0.22);
+    }
+
+    .mode-btn.study-active {
+      background: var(--green-bg);
+      color: var(--green-text);
+      border: 1px solid var(--green-border);
+      box-shadow: var(--green-glow);
+    }
+
+    .mode-btn:hover:not(.active):not(.study-active) {
+      color: var(--text-main);
+    }
+
+    /* Inline Shuffle Switches inside Header */
+    .header-toggles {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px 18px;
+    }
+
+    .toggle-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--text-main);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 40px;
+      height: 22px;
+      flex-shrink: 0;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      inset: 0;
+      background-color: rgba(110, 133, 163, 0.32);
+      border: 1px solid var(--border-light);
+      border-radius: 999px;
+      transition: background-color 0.2s ease, box-shadow 0.2s ease;
+      cursor: pointer;
+    }
+
+    .slider::before {
+      content: "";
+      position: absolute;
+      height: 15px;
+      width: 15px;
+      left: 3px;
+      bottom: 2.5px;
+      background-color: #FFFFFF;
+      border-radius: 50%;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+      transition: transform 0.2s ease;
+    }
+
+    .switch input:checked + .slider {
+      background: linear-gradient(90deg, var(--neon-cyan), var(--neon-purple));
+      border-color: transparent;
+      box-shadow: 0 0 12px rgba(0, 240, 255, 0.45);
+    }
+
+    .switch input:checked + .slider::before {
+      transform: translateX(17px);
+    }
+
+    .header-actions-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Quick Search Box */
+    .search-box {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .search-input {
+      width: 190px;
+      padding: 7px 28px 7px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-medium);
+      background: var(--bg-soft);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 13px;
+      outline: none;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease, width 0.2s ease;
+    }
+
+    .search-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .search-input:focus {
+      border-color: var(--neon-cyan);
+      box-shadow: 0 0 0 3px rgba(0, 240, 255, 0.15);
+      width: 225px;
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 7px;
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-size: 15px;
+      cursor: pointer;
+      display: none;
+      padding: 0 3px;
+    }
+
+    .search-clear.visible {
+      display: block;
+    }
+
+    .search-clear:hover {
+      color: var(--neon-cyan);
+    }
+
+    /* Result Summary Banner (Test mode after submit) */
+    .result-banner {
+      display: none;
+      background: var(--bg-card);
+      backdrop-filter: blur(12px);
+      border: 1.5px solid var(--accent-border);
+      border-radius: var(--radius-lg);
+      padding: 22px 26px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow-card), var(--accent-glow);
+    }
+
+    .result-banner.visible {
+      display: block;
+      animation: fadeSlideIn 0.3s ease;
+    }
+
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(-8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .result-banner-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .result-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .result-banner-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .pass-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .pass-badge.is-pass {
+      background: var(--green-bg);
+      border: 1px solid var(--green-border);
+      color: var(--green-text);
+      box-shadow: var(--green-glow);
+    }
+
+    .pass-badge.is-fail {
+      background: var(--red-bg);
+      border: 1px solid var(--red-border);
+      color: var(--red-text);
+      box-shadow: var(--red-glow);
+    }
+
+    .result-score-highlight {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--accent-text);
+      background: var(--accent-bg);
+      padding: 6px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--accent-border);
+    }
+
+    .result-metrics {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(110px, 1fr));
+      gap: 12px;
+    }
+
+    .metric-box {
+      padding: 13px 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-light);
+      background: var(--bg-soft);
+      text-align: center;
+    }
+
+    .metric-box.metric-correct {
+      background: var(--green-bg);
+      border-color: var(--green-border);
+      color: var(--green-text);
+    }
+
+    .metric-box.metric-wrong {
+      background: var(--red-bg);
+      border-color: var(--red-border);
+      color: var(--red-text);
+    }
+
+    .metric-box.metric-unanswered {
+      background: var(--gray-cell-bg);
+      border-color: var(--gray-cell-border);
+      color: var(--gray-cell-text);
+    }
+
+    .metric-box.metric-percent {
+      background: var(--accent-bg);
+      border-color: var(--accent-border);
+      color: var(--accent-text);
+    }
+
+    .metric-value {
+      font-size: 22px;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 2px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .metric-label {
+      font-size: 12.4px;
+      font-weight: 600;
+      opacity: 0.92;
+    }
+
+    /* Question Cards */
+    .questions-list {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .empty-search-card {
+      background: var(--bg-card);
+      border: 1.5px dashed var(--border-medium);
+      border-radius: var(--radius-lg);
+      padding: 40px 24px;
+      text-align: center;
+      color: var(--text-secondary);
+    }
+
+    .question-card {
+      background: var(--bg-card);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 20px 24px 22px;
+      box-shadow: var(--shadow-card);
+      transition: border-color 0.22s ease, box-shadow 0.22s ease, transform 0.18s ease;
+      scroll-margin-top: 24px;
+    }
+
+    .question-card.card-enter {
+      animation: cardFadeUp 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation-delay: var(--enter-delay, 0ms);
+      will-change: opacity, transform;
+    }
+
+    @keyframes cardFadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .question-card:hover {
+      border-color: var(--border-medium);
+    }
+
+    .question-card.flash-highlight {
+      border-color: var(--neon-cyan);
+      box-shadow: 0 0 0 2px rgba(0, 240, 255, 0.35), 0 0 26px rgba(0, 240, 255, 0.28);
+    }
+
+    .question-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 11px;
+      flex-wrap: wrap;
+    }
+
+    .question-number {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 38px;
+      height: 27px;
+      padding: 0 11px;
+      border-radius: var(--radius-sm);
+      background: var(--accent-bg);
+      color: var(--accent-text);
+      font-weight: 700;
+      font-size: 13px;
+      border: 1px solid var(--accent-border);
+    }
+
+    .ata-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 11px;
+      border-radius: 999px;
+      font-size: 11.8px;
+      font-weight: 700;
+      border: 1px solid transparent;
+      letter-spacing: 0.015em;
+    }
+
+    .question-text {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text-main);
+      line-height: 1.55;
+      margin-bottom: 15px;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .option-item {
+      position: relative;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px 15px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border-light);
+      background: var(--bg-option);
+      cursor: pointer;
+      transition: background-color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease, transform 0.14s cubic-bezier(0.22, 1, 0.36, 1);
+      user-select: none;
+      text-align: left;
+      width: 100%;
+      font-family: inherit;
+      font-size: 14.8px;
+      color: var(--text-main);
+      line-height: 1.5;
+    }
+
+    .option-item:hover:not(.locked) {
+      background: var(--accent-bg);
+      border-color: var(--accent-border);
+      box-shadow: 0 0 14px rgba(0, 240, 255, 0.14);
+      transform: translateX(2px);
+    }
+
+    .option-item:active:not(.locked) {
+      transform: scale(0.982);
+    }
+
+    .option-item:active:not(.locked) .option-badge {
+      transform: scale(0.9);
+    }
+
+    .option-item.locked {
+      cursor: default;
+    }
+
+    .option-badge {
+      flex-shrink: 0;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12.8px;
+      font-weight: 700;
+      background: var(--bg-soft);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-medium);
+      margin-top: 1px;
+      transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .option-content {
+      flex: 1;
+    }
+
+    .option-status-tag {
+      flex-shrink: 0;
+      font-size: 11.8px;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+      margin-top: 2px;
+      display: none;
+    }
+
+    /* Option States */
+    .option-item.selected-ungraded {
+      background: var(--yellow-bg);
+      border-color: var(--yellow-border);
+      color: var(--text-main);
+      box-shadow: 0 0 14px rgba(255, 209, 102, 0.16);
+    }
+
+    .option-item.selected-ungraded .option-badge {
+      background: var(--yellow-text);
+      border-color: var(--yellow-text);
+      color: #161202;
+    }
+
+    .option-item.is-correct {
+      background: var(--green-bg);
+      border-color: var(--green-border);
+      color: var(--green-text);
+      box-shadow: var(--green-glow);
+      animation: correctPop 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .option-item.is-correct::after {
+      content: "";
+      position: absolute;
+      inset: -2px;
+      border-radius: inherit;
+      border: 1.5px solid var(--green-solid);
+      box-shadow: var(--green-flash-shadow);
+      pointer-events: none;
+      opacity: 0;
+      will-change: opacity, transform;
+      animation: correctBorderFlash 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes correctPop {
+      0% { transform: scale(0.99); }
+      45% { transform: scale(1.007); }
+      100% { transform: scale(1); }
+    }
+
+    @keyframes correctBorderFlash {
+      0% {
+        opacity: 0;
+        transform: scale(0.988);
+      }
+      30% {
+        opacity: 1;
+        transform: scale(1);
+      }
+      100% {
+        opacity: 0;
+        transform: scale(1.012);
+      }
+    }
+
+    .option-item.is-correct .option-badge {
+      background: var(--green-solid);
+      border-color: var(--green-solid);
+      color: #051A11;
+    }
+
+    .option-item.is-correct .option-status-tag {
+      display: inline-block;
+      background: rgba(0, 245, 160, 0.16);
+      color: var(--green-text);
+      border: 1px solid var(--green-border);
+    }
+
+    .option-item.is-wrong {
+      background: var(--red-bg);
+      border-color: var(--red-border);
+      color: var(--red-text);
+      box-shadow: var(--red-glow);
+      animation: wrongShake 0.38s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+    }
+
+    @keyframes wrongShake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-5px); }
+      40% { transform: translateX(4.5px); }
+      60% { transform: translateX(-3px); }
+      80% { transform: translateX(2px); }
+    }
+
+    .option-item.is-wrong .option-badge {
+      background: var(--red-solid);
+      border-color: var(--red-solid);
+      color: #FFFFFF;
+    }
+
+    .option-item.is-wrong .option-status-tag {
+      display: inline-block;
+      background: rgba(255, 77, 109, 0.16);
+      color: var(--red-text);
+      border: 1px solid var(--red-border);
+    }
+
+    /* Explanation Box */
+    .explanation-box {
+      display: none;
+      margin-top: 14px;
+      padding: 13px 16px;
+      border-radius: var(--radius-md);
+      background: var(--exp-bg);
+      border: 1px solid var(--exp-border);
+      border-left: 4px solid var(--green-solid);
+      font-size: 14px;
+      color: var(--text-main);
+      line-height: 1.58;
+    }
+
+    .explanation-box.visible {
+      display: block;
+      animation: fadeSlideIn 0.22s ease;
+    }
+
+    .explanation-box.status-wrong {
+      background: var(--exp-wrong-bg);
+      border-color: var(--exp-wrong-border);
+      border-left-color: var(--red-solid);
+    }
+
+    .explanation-box.status-unanswered {
+      background: var(--exp-unans-bg);
+      border-color: var(--exp-unans-border);
+      border-left-color: var(--neon-purple);
+    }
+
+    .explanation-answer-line {
+      font-weight: 700;
+      margin-bottom: 5px;
+      color: var(--green-text);
+      font-size: 13.8px;
+    }
+
+    .explanation-text {
+      color: var(--text-secondary);
+    }
+
+    .explanation-text strong {
+      color: var(--text-main);
+    }
+
+    /* Bottom Submit Bar (Test mode only) */
+    .bottom-action-bar {
+      margin-top: 28px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      border: none;
+      border-radius: var(--radius-md);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 9px 16px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translateY(1px) scale(0.98);
+    }
+
+    .btn:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--neon-cyan), var(--neon-purple));
+      color: #060A14;
+      box-shadow: 0 0 22px rgba(0, 240, 255, 0.34);
+    }
+
+    [data-theme="light"] .btn-primary {
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      filter: brightness(1.08);
+      box-shadow: 0 0 28px rgba(0, 240, 255, 0.52);
+      transform: translateY(-1px);
+    }
+
+    .btn-neutral {
+      background: var(--bg-soft);
+      color: var(--text-main);
+      border: 1px solid var(--border-medium);
+    }
+
+    .btn-neutral:hover:not(:disabled) {
+      border-color: var(--neon-cyan);
+      color: var(--accent-text);
+      box-shadow: 0 0 12px rgba(0, 240, 255, 0.16);
+    }
+
+    .btn-sm {
+      font-size: 12.8px;
+      padding: 7px 13px;
+      border-radius: var(--radius-sm);
+    }
+
+    .btn-submit-large {
+      position: relative;
+      overflow: hidden;
+      min-width: 250px;
+      padding: 13px 30px;
+      font-size: 15.5px;
+      letter-spacing: 0.02em;
+    }
+
+    .btn-submit-large:not(:disabled)::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        108deg,
+        transparent 28%,
+        rgba(255, 255, 255, 0.38) 50%,
+        transparent 72%
+      );
+      pointer-events: none;
+      transform: translateX(-110%);
+      will-change: transform;
+      animation: submitBtnShimmer 3.2s ease-in-out infinite;
+    }
+
+    @keyframes submitBtnShimmer {
+      0% { transform: translateX(-110%); }
+      44%, 100% { transform: translateX(110%); }
+    }
+
+    /* Fixed Right Control Sidebar */
+    .control-sidebar {
+      position: fixed;
+      top: 18px;
+      right: 18px;
+      width: var(--sidebar-width);
+      max-height: calc(100vh - 36px);
+      overflow-y: auto;
+      background: var(--bg-card);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sidebar);
+      padding: 16px 17px;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      z-index: 100;
+    }
+
+    .control-sidebar::-webkit-scrollbar,
+    .ata-filter-list::-webkit-scrollbar,
+    .nav-grid-wrap::-webkit-scrollbar {
+      width: 5px;
+    }
+    .control-sidebar::-webkit-scrollbar-track,
+    .ata-filter-list::-webkit-scrollbar-track,
+    .nav-grid-wrap::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .control-sidebar::-webkit-scrollbar-thumb,
+    .ata-filter-list::-webkit-scrollbar-thumb,
+    .nav-grid-wrap::-webkit-scrollbar-thumb {
+      background: var(--border-medium);
+      border-radius: 999px;
+    }
+
+    .sidebar-section {
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .sidebar-section:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .sidebar-heading-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .sidebar-heading {
+      font-size: 11.6px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--accent-text);
+    }
+
+    /* ATA Selector List */
+    .ata-filter-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 250px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+
+    .ata-option-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border-light);
+      background: var(--bg-option);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 12.6px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.16s ease;
+    }
+
+    .ata-option-btn:hover {
+      border-color: var(--accent-border);
+      background: var(--accent-bg);
+    }
+
+    .ata-option-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .ata-option-label {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .ata-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .ata-count-badge {
+      flex-shrink: 0;
+      font-size: 11.2px;
+      font-weight: 700;
+      padding: 1.5px 7px;
+      border-radius: 999px;
+      background: var(--bg-soft);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-light);
+    }
+
+    .ata-option-btn.active {
+      background: var(--accent-bg);
+      border-color: var(--neon-cyan);
+      color: var(--accent-text);
+      box-shadow: 0 0 14px rgba(0, 240, 255, 0.18);
+    }
+
+    .ata-option-btn.active .ata-count-badge {
+      background: var(--neon-cyan);
+      color: #060A14;
+      border-color: transparent;
+    }
+
+    [data-theme="light"] .ata-option-btn.active .ata-count-badge {
+      background: var(--accent-text);
+      color: #FFFFFF;
+    }
+
+    /* Question Navigator Grid */
+    .nav-grid-wrap {
+      max-height: 410px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(9, 1fr);
+      gap: 4.5px;
+    }
+
+    .nav-cell {
+      height: 25px;
+      border-radius: 6px;
+      border: 1px solid var(--gray-cell-border);
+      background: var(--gray-cell-bg);
+      color: var(--gray-cell-text);
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.12s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    }
+
+    .nav-cell:hover {
+      border-color: var(--neon-cyan);
+      transform: translateY(-1px);
+    }
+
+    .nav-cell:active {
+      transform: scale(0.92);
+    }
+
+    .nav-cell.state-answered {
+      background: var(--yellow-bg);
+      border-color: var(--yellow-border);
+      color: var(--yellow-text);
+    }
+
+    .nav-cell.state-correct {
+      background: var(--green-bg);
+      border-color: var(--green-border);
+      color: var(--green-text);
+    }
+
+    .nav-cell.state-wrong {
+      background: var(--red-bg);
+      border-color: var(--red-border);
+      color: var(--red-text);
+    }
+
+    /* 4-Color Legend */
+    .nav-legend {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px 10px;
+      margin-top: 12px;
+      font-size: 11.8px;
+      color: var(--text-secondary);
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .legend-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 3px;
+      flex-shrink: 0;
+      border: 1px solid transparent;
+    }
+
+    .dot-gray { background: var(--gray-cell-bg); border-color: var(--gray-cell-border); }
+    .dot-yellow { background: var(--yellow-bg); border-color: var(--yellow-border); }
+    .dot-green { background: var(--green-bg); border-color: var(--green-border); }
+    .dot-red { background: var(--red-bg); border-color: var(--red-border); }
+
+    /* Mobile Scroll-to-Top Floating Button */
+    .fab-top {
+      display: none;
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 200;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid var(--accent-border);
+      background: var(--bg-card-solid);
+      color: var(--accent-text);
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: var(--shadow-sidebar), var(--accent-glow);
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+
+    .fab-top:hover {
+      transform: translateY(-2px);
+      border-color: var(--neon-cyan);
+    }
+
+    .fab-top:active {
+      transform: scale(0.93);
+    }
+
+    .fab-top.visible {
+      display: inline-flex;
+      animation: fadeSlideIn 0.2s ease;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Responsive fallback for smaller screens */
+    @media (max-width: 980px) {
+      .app-layout {
+        padding: 16px;
+        padding-right: 16px;
+        padding-bottom: 80px;
+      }
+
+      .control-sidebar {
+        position: relative;
+        top: auto;
+        right: auto;
+        z-index: 2;
+        width: 100%;
+        max-height: none;
+        margin-bottom: 18px;
+      }
+
+      .nav-grid {
+        grid-template-columns: repeat(10, 1fr);
+      }
+
+      .result-metrics {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .search-input,
+      .search-input:focus {
+        width: 100%;
+      }
+
+      .search-box {
+        flex: 1;
+        min-width: 160px;
+      }
+    }
+
+    /* Respect Reduced Motion Preference */
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      body::before,
+      .quiz-header::before,
+      .btn-submit-large::after,
+      .question-card.card-enter,
+      .option-item.is-correct,
+      .option-item.is-correct::after,
+      .option-item.is-wrong,
+      .result-banner.visible,
+      .explanation-box.visible,
+      .fab-top.visible {
+        animation: none !important;
+      }
+
+      body::before {
+        opacity: 0.6;
+        transform: none;
+      }
+
+      [data-theme="light"] body::before {
+        opacity: 0;
+      }
+
+      .quiz-header::before {
+        width: 100%;
+        transform: none;
+      }
+
+      .btn-submit-large::after,
+      .option-item.is-correct::after {
+        display: none;
+      }
+
+      *,
+      *::before,
+      *::after {
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="confettiCanvas"></canvas>
+
+  <!-- Fixed Right Control Panel -->
+  <aside class="control-sidebar" aria-label="Bảng điều khiển bài làm">
+    <!-- ATA Selection -->
+    <div class="sidebar-section">
+      <div class="sidebar-heading-row">
+        <div class="sidebar-heading">Chọn ATA làm bài</div>
+      </div>
+      <div id="ataFilterList" class="ata-filter-list"></div>
+    </div>
+
+    <!-- Question Navigator Grid + 4-Color Legend -->
+    <div class="sidebar-section">
+      <div class="sidebar-heading-row">
+        <div class="sidebar-heading">Danh sách câu hỏi</div>
+      </div>
+      <div class="nav-grid-wrap">
+        <div id="navGrid" class="nav-grid" aria-label="Bảng điều hướng câu hỏi"></div>
+      </div>
+
+      <div class="nav-legend">
+        <div class="legend-item"><span class="legend-dot dot-gray"></span>Chưa làm</div>
+        <div class="legend-item"><span class="legend-dot dot-yellow"></span>Đã chọn</div>
+        <div class="legend-item"><span class="legend-dot dot-green"></span>Đúng</div>
+        <div class="legend-item"><span class="legend-dot dot-red"></span>Sai</div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="app-layout">
+    <!-- Header Card -->
+    <header class="quiz-header">
+      <div class="quiz-header-top">
+        <div class="quiz-title-group">
+          <h1>Trắc Nghiệm Type Training A320 / A321</h1>
+          <p id="quizSubtitle" class="quiz-subtitle">Đang tải dữ liệu...</p>
+        </div>
+        <div class="header-top-right">
+          <div id="headerScopePill" class="scope-pill">Phạm vi: Tất cả ATA</div>
+          <button type="button" id="btnToggleTheme" class="theme-btn" title="Chuyển giao diện Sáng / Neon">⚡ Neon</button>
+        </div>
+      </div>
+
+      <div class="quiz-header-controls">
+        <div class="header-control-group">
+          <div class="mode-switcher" role="tablist" aria-label="Chế độ làm bài">
+            <button type="button" id="btnModeTest" class="mode-btn active" role="tab" aria-selected="true">Test</button>
+            <button type="button" id="btnModeStudy" class="mode-btn" role="tab" aria-selected="false">Hiện đáp án ngay</button>
+          </div>
+
+          <div class="header-toggles">
+            <label class="toggle-inline" for="toggleShuffleQuestions">
+              <span>Trộn câu hỏi</span>
+              <span class="switch">
+                <input type="checkbox" id="toggleShuffleQuestions">
+                <span class="slider"></span>
+              </span>
+            </label>
+            <label class="toggle-inline" for="toggleShuffleOptions">
+              <span>Trộn đáp án</span>
+              <span class="switch">
+                <input type="checkbox" id="toggleShuffleOptions">
+                <span class="slider"></span>
+              </span>
+            </label>
+          </div>
+        </div>
+
+        <div class="header-actions-right">
+          <div class="search-box">
+            <input type="text" id="searchInput" class="search-input" placeholder="Tìm nhanh từ khóa..." autocomplete="off">
+            <button type="button" id="btnClearSearch" class="search-clear" aria-label="Xóa tìm kiếm">×</button>
+          </div>
+          <button type="button" id="btnReset" class="btn btn-neutral btn-sm">Reset</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Test Result Summary -->
+    <section id="resultBanner" class="result-banner" aria-live="polite">
+      <div class="result-banner-header">
+        <div class="result-title-wrap">
+          <div id="resultBannerTitle" class="result-banner-title">Kết quả bài làm</div>
+          <span id="resultPassBadge" class="pass-badge"></span>
+        </div>
+        <div id="resultScoreHighlight" class="result-score-highlight">0 / 0 câu (0.00/10 điểm)</div>
+      </div>
+      <div class="result-metrics">
+        <div class="metric-box metric-correct">
+          <div id="resCorrect" class="metric-value">0</div>
+          <div class="metric-label">Số câu đúng</div>
+        </div>
+        <div class="metric-box metric-wrong">
+          <div id="resWrong" class="metric-value">0</div>
+          <div class="metric-label">Số câu sai</div>
+        </div>
+        <div class="metric-box metric-unanswered">
+          <div id="resUnanswered" class="metric-value">0</div>
+          <div class="metric-label">Chưa trả lời</div>
+        </div>
+        <div class="metric-box metric-percent">
+          <div id="resPercent" class="metric-value">0%</div>
+          <div class="metric-label">Tỷ lệ đúng</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Questions Container -->
+    <section id="questionsContainer" class="questions-list"></section>
+
+    <!-- Bottom Submit Button (Test mode only) -->
+    <div id="bottomSubmitWrap" class="bottom-action-bar">
+      <button type="button" id="btnSubmitBottom" class="btn btn-primary btn-submit-large">Nộp bài</button>
+    </div>
+  </main>
+
+  <button type="button" id="btnScrollTop" class="fab-top" title="Lên đầu trang" aria-label="Lên đầu trang">↑</button>
+
+  <script>
+    "use strict";
+
+    const ATA_DATABASE = [
+  {
+    "code": "ATA27",
+    "shortLabel": "ATA 27",
+    "label": "ATA 27: Flight Controls",
+    "questions": [
+      {
+        "id": "ATA27_q1",
+        "question": "Which flight control surfaces are used to achieve pitch control on aircraft?",
+        "options": [
+          {
+            "id": "ATA27_q1_opt1",
+            "text": "Elevators (for short-term) and THS (for long-term).",
+            "isCorrect": true
+          },
+          {
+            "id": "ATA27_q1_opt2",
+            "text": "Ailerons (for short-term) and spoilers (for long-term).",
+            "isCorrect": false
+          },
+          {
+            "id": "ATA27_q1_opt3",
+            "text": "Rudder (for short-term) and flaps (for long-term).",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Điều khiển góc chúc ngóc (pitch) sử dụng cánh lái độ cao (Elevators) cho các thao tác ngắn hạn/tức thời và cánh đuôi ngang điều chỉnh được (THS) cho cân bằng dài hạn (trim)."
+      },
+      {
+        "id": "ATA27_q2",
+        "question": "What is the purpose of the ground spoiler function during landing?",
+        "options": [
+          {
+            "id": "ATA27_q2_opt1",
+            "text": "Destroy lift and assist deceleration.",
+            "isCorrect": true
+          },
+          {
+            "id": "ATA27_q2_opt2",
+            "text": "Increase lift and maintain approach speed.",
+            "isCorrect": false
+          },
+          {
+            "id": "ATA27_q2_opt3",
+            "text": "Provide roll control and turn coordination.",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Chức năng tấm cản mặt đất (ground spoilers) khi hạ cánh giúp triệt tiêu lực nâng trên cánh, ép trọng lượng máy bay xuống bánh chính để tăng độ bám phanh và hỗ trợ giảm tốc."
+      },
+      {
+        "id": "ATA27_q3",
+        "question": "Which spoiler surfaces are used as ground spoilers?",
+        "options": [
+          {
+            "id": "ATA27_q3_opt1",
+            "text": "Spoilers 1 through 5 (all 5 surfaces on each wing).",
+            "isCorrect": true
+          },
+          {
+            "id": "ATA27_q3_opt2",
+            "text": "Spoilers 2, 3, and 4 on each wing.",
+            "isCorrect": false
+          },
+          {
+            "id": "ATA27_q3_opt3",
+            "text": "Spoilers 1, 3, and 5 on each wing.",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Chức năng ground spoilers sử dụng toàn bộ cả 5 tấm spoiler trên mỗi bên cánh (từ Spoiler 1 đến Spoiler 5)."
+      },
+      {
+        "id": "ATA27_q4",
+        "question": "Which spoiler surfaces are used as speed brakes?",
+        "options": [
+          {
+            "id": "ATA27_q4_opt1",
+            "text": "Spoilers 2, 3, and 4.",
+            "isCorrect": true
+          },
+          {
+            "id": "ATA27_q4_opt2",
+            "text": "Spoilers 1, 2, and 5.",
+            "isCorrect": false
+          },
+          {
+            "id": "ATA27_q4_opt3",
+            "text": "Spoilers 2, 3, 4, and 5.",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Chức năng phanh khí động trên không (speed brakes) chỉ sử dụng 3 tấm giữa trên mỗi cánh là Spoilers 2, 3 và 4."
+      },
+      {
+        "id": "ATA27_q5",
+        "question": "Which spoiler surfaces are used as roll spoilers?",
+        "options": [
+          {
+            "id": "ATA27_q5_opt1",
+            "text": "Spoilers 2, 3, 4, and 5.",
+            "isCorrect": true
+          },
+          {
+            "id": "ATA27_q5_opt2",
+            "text": "Spoilers 1, 2, and 3.",
+            "isCorrect": false
+          },
+          {
+            "id": "ATA27_q5_opt3",
+            "text": "Spoilers 1 through 5.",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Chức năng hỗ trợ điều khiển nghiêng (roll spoilers) sử dụng 4 tấm phía ngoài trên mỗi cánh là Spoilers 2, 3, 4 và 5 (Spoiler 1 không tham gia điều khiển roll)."
+      },
+      {
+        "id": "ATA27_q6",
+        "question": "What occurs in the THS actuator during a jamming condition?",
+        "options": [
+          {
+            "id": "ATA27_q6_opt1",
+            "text": "Both hydraulic supplies are shut off and POB (Pressure-Off Brake) applies to lock the actuator.",
+            "isCorrect": true
+          },
+          {
+            "id": "ATA27_q6_opt2",
+            "text": "The electric motor reverses direction and disengages the mechanical linkage.",
+            "isCorrect": false
+          },
+          {
+            "id": "ATA27_q6_opt3",
+            "text": "The actuator automatically switches to damping mode and centers the stabilizer.",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Khi bộ truyền động THS bị kẹt (jamming), cả hai nguồn thủy lực cấp đều bị ngắt và phanh mất áp POB (Pressure-Off Brake) tự động đóng để khóa cứng cơ cấu."
+      },
+      {
+        "id": "ATA27_q7",
+        "question": "How is the THS actuator operated in normal electric mode?",
+        "options": [
+          {
+            "id": "ATA27_q7_opt1",
+            "text": "By one electric motor through the EFCS computer with feedback to the handwheel.",
+            "isCorrect": true
+          },
+          {
+            "id": "ATA27_q7_opt2",
+            "text": "By two electric motors operating simultaneously without handwheel feedback.",
+            "isCorrect": false
+          },
+          {
+            "id": "ATA27_q7_opt3",
+            "text": "By direct mechanical cable input from the trim handwheel to the hydraulic motor.",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Ở chế độ điện bình thường, bộ truyền động THS được điều khiển bởi 1 mô-tơ điện (trong số các mô-tơ dự phòng) qua máy tính EFCS, đồng thời truyền phản hồi cơ khí làm quay tay quay trim (handwheel) trong buồng lái."
+      },
+      {
+        "id": "ATA27_q8",
+        "question": "Manual mode of the THS actuator:",
+        "options": [
+          {
+            "id": "ATA27_q8_opt1",
+            "text": "Has priority over electric mode.",
+            "isCorrect": true
+          },
+          {
+            "id": "ATA27_q8_opt2",
+            "text": "Is inhibited whenever electric mode is active.",
+            "isCorrect": false
+          },
+          {
+            "id": "ATA27_q8_opt3",
+            "text": "Can only be used on the ground during maintenance.",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Chế độ điều khiển cơ khí bằng tay quay (manual mode) của THS luôn có mức ưu tiên cao hơn chế độ điều khiển điện (electric mode) để phi công can thiệp trực tiếp khi cần."
+      },
+      {
+        "id": "ATA27_q9",
+        "question": "What happens to the aileron actuator in case of double ELAC failure?",
+        "options": [
+          {
+            "id": "ATA27_q9_opt1",
+            "text": "Both ELAC-controlled actuators revert to damping mode.",
+            "isCorrect": true
+          },
+          {
+            "id": "ATA27_q9_opt2",
+            "text": "Both actuators lock in their last commanded position.",
+            "isCorrect": false
+          },
+          {
+            "id": "ATA27_q9_opt3",
+            "text": "Control automatically transfers to the FAC computers.",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Nếu cả hai máy tính ELAC đều hỏng (double ELAC failure), cả hai bộ chấp hành cánh liệng (aileron actuators) sẽ tự động chuyển về chế độ giảm chấn (damping mode) để ngăn rung lắc bề mặt điều khiển."
+      },
+      {
+        "id": "ATA27_q10",
+        "question": "How does SEC respond to a roll order under normal conditions?",
+        "options": [
+          {
+            "id": "ATA27_q10_opt1",
+            "text": "SEC receives the roll order from ELAC and controls pairs of spoilers.",
+            "isCorrect": true
+          },
+          {
+            "id": "ATA27_q10_opt2",
+            "text": "SEC generates its own roll order independently and commands the ailerons.",
+            "isCorrect": false
+          },
+          {
+            "id": "ATA27_q10_opt3",
+            "text": "SEC commands all five spoilers on both wings simultaneously.",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Trong điều kiện bình thường, máy tính SEC nhận lệnh điều khiển nghiêng (roll order) từ ELAC và điều khiển các cặp tấm spoiler tương ứng."
+      },
+      {
+        "id": "ATA27_q11",
+        "question": "When one speed brake surface is not available on one wing, what happens to symmetry?",
+        "options": [
+          {
+            "id": "ATA27_q11_opt1",
+            "text": "The symmetrical surface on the opposite wing is inhibited.",
+            "isCorrect": true
+          },
+          {
+            "id": "ATA27_q11_opt2",
+            "text": "The symmetrical surface on the opposite wing doubles its deflection angle.",
+            "isCorrect": false
+          },
+          {
+            "id": "ATA27_q11_opt3",
+            "text": "All remaining speed brake surfaces on both wings are automatically retracted.",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Để tránh tạo lực cản và lực nâng mất cân đối giữa hai cánh, khi một tấm speed brake trên một cánh không khả dụng thì tấm đối xứng ở cánh bên kia sẽ tự động bị khóa ức chế (inhibited)."
+      },
+      {
+        "id": "ATA27_q12",
+        "question": "How is rudder yaw damping and turn coordination provided during manual flight?",
+        "options": [
+          {
+            "id": "ATA27_q12_opt1",
+            "text": "ELAC sends yaw command to FAC, which controls rudder movement.",
+            "isCorrect": true
+          },
+          {
+            "id": "ATA27_q12_opt2",
+            "text": "SEC sends yaw command directly to the rudder trim actuator.",
+            "isCorrect": false
+          },
+          {
+            "id": "ATA27_q12_opt3",
+            "text": "FMGC bypasses FAC and commands the yaw damper servo actuators directly.",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Khi bay thủ công, máy tính ELAC tính toán và gửi lệnh hướng (yaw command) cho máy tính FAC, sau đó FAC điều khiển bánh lái đuôi (rudder) thực hiện giảm chấn lệch hướng và phối hợp vòng lượn."
+      },
+      {
+        "id": "ATA27_q13",
+        "question": "What happens when autopilot is engaged and yaw control is required?",
+        "options": [
+          {
+            "id": "ATA27_q13_opt1",
+            "text": "FMGC sends yaw command to FAC and activates feel stiffening.",
+            "isCorrect": true
+          },
+          {
+            "id": "ATA27_q13_opt2",
+            "text": "ELAC takes priority over FMGC and disables feel stiffening.",
+            "isCorrect": false
+          },
+          {
+            "id": "ATA27_q13_opt3",
+            "text": "FAC disconnects the rudder pedals and transfers control to SEC.",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Khi lái tự động (Autopilot) đang bật, máy tính FMGC gửi lệnh điều khiển hướng (yaw) tới FAC đồng thời kích hoạt cơ cấu tăng độ cứng cảm giác bàn đạp (feel stiffening)."
+      },
+      {
+        "id": "ATA27_q14",
+        "question": "What enables the aileron servo control to enter active mode?",
+        "options": [
+          {
+            "id": "ATA27_q14_opt1",
+            "text": "ELAC energizes the solenoid valve, allowing hydraulic pressure to actuate the mode selector valve.",
+            "isCorrect": true
+          },
+          {
+            "id": "ATA27_q14_opt2",
+            "text": "FAC de-energizes the solenoid valve, allowing spring force to center the mode selector valve.",
+            "isCorrect": false
+          },
+          {
+            "id": "ATA27_q14_opt3",
+            "text": "SEC applies electrical power directly to the bypass valve to lock the actuator.",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Để đưa bộ chấp hành cánh liệng (aileron servo control) vào chế độ hoạt động (active mode), ELAC cấp điện cho van điện từ (solenoid valve), cho phép áp suất thủy lực dịch chuyển van chọn chế độ (mode selector valve)."
+      },
+      {
+        "id": "ATA27_q15",
+        "question": "What is the function of the LVDT in the aileron servo control?",
+        "options": [
+          {
+            "id": "ATA27_q15_opt1",
+            "text": "Provide feedback to ELAC about actuator position.",
+            "isCorrect": true
+          },
+          {
+            "id": "ATA27_q15_opt2",
+            "text": "Supply electrical power to the solenoid valve during active mode.",
+            "isCorrect": false
+          },
+          {
+            "id": "ATA27_q15_opt3",
+            "text": "Measure hydraulic fluid pressure inside the damping chamber.",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Cảm biến dịch chuyển tuyến tính LVDT bên trong bộ chấp hành cánh liệng đo vị trí thực tế của cần piston và gửi tín hiệu phản hồi về cho máy tính ELAC."
+      },
+      {
+        "id": "ATA27_q16",
+        "question": "What is the role of the LVDT in the spoiler servo control during active mode?",
+        "options": [
+          {
+            "id": "ATA27_q16_opt1",
+            "text": "It sends feedback to the control computer about spoiler surface position.",
+            "isCorrect": true
+          },
+          {
+            "id": "ATA27_q16_opt2",
+            "text": "It regulates hydraulic flow to prevent surface over-speed.",
+            "isCorrect": false
+          },
+          {
+            "id": "ATA27_q16_opt3",
+            "text": "It locks the actuator mechanically when hydraulic pressure is lost.",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Trong chế độ hoạt động (active mode), cảm biến LVDT của bộ chấp hành spoiler gửi tín hiệu phản hồi vị trí bề mặt tấm spoiler về máy tính điều khiển (SEC)."
+      },
+      {
+        "id": "ATA27_q17",
+        "question": "What conditions must be met before a spoiler surface can be manually raised for inspection?",
+        "options": [
+          {
+            "id": "ATA27_q17_opt1",
+            "text": "The actuator must be depressurized and the maintenance unlock device engaged.",
+            "isCorrect": true
+          },
+          {
+            "id": "ATA27_q17_opt2",
+            "text": "The hydraulic system must be pressurized and the speed brake lever set to FULL.",
+            "isCorrect": false
+          },
+          {
+            "id": "ATA27_q17_opt3",
+            "text": "SEC 1 and SEC 3 must be switched off while the actuator remains pressurized.",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Trước khi nâng tấm spoiler bằng tay để kiểm tra bảo dưỡng, hệ thống thủy lực của bộ chấp hành phải được xả áp (depressurized) và gài cơ cấu mở khóa bảo dưỡng (maintenance unlock device)."
+      },
+      {
+        "id": "ATA27_q18",
+        "question": "In the locked mode of spoiler servo control:",
+        "options": [
+          {
+            "id": "ATA27_q18_opt1",
+            "text": "The surface can only move towards the retracted position and is pushed by aerodynamic forces.",
+            "isCorrect": true
+          },
+          {
+            "id": "ATA27_q18_opt2",
+            "text": "The surface can move freely in both directions to follow wing flexure.",
+            "isCorrect": false
+          },
+          {
+            "id": "ATA27_q18_opt3",
+            "text": "The surface is held at its maximum 50-degree deflection by hydraulic pressure.",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Ở chế độ khóa (locked mode) của bộ chấp hành spoiler, cơ cấu van ngăn không cho tấm spoiler bung lên; bề mặt chỉ có thể dịch chuyển theo chiều thu gọn xuống dưới tác dụng của lực khí động."
+      },
+      {
+        "id": "ATA27_q19",
+        "question": "How is the rudder trim actuator controlled during autopilot operation?",
+        "options": [
+          {
+            "id": "ATA27_q19_opt1",
+            "text": "By FMGC through FAC to provide engine failure compensation.",
+            "isCorrect": true
+          },
+          {
+            "id": "ATA27_q19_opt2",
+            "text": "By manual rotation of the rudder trim switch on the pedestal.",
+            "isCorrect": false
+          },
+          {
+            "id": "ATA27_q19_opt3",
+            "text": "By ELAC through SEC to assist roll-yaw turn coordination.",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Khi lái tự động đang bật, bộ chấp hành cân bằng bánh lái đuôi (rudder trim actuator) do FMGC điều khiển thông qua FAC nhằm tự động bù lệch hướng (ví dụ khi hỏng một động cơ)."
+      },
+      {
+        "id": "ATA27_q20",
+        "question": "What component provides rudder trim actuator position feedback to FAC?",
+        "options": [
+          {
+            "id": "ATA27_q20_opt1",
+            "text": "Four RVDTs (Rotary Variable Differential Transducers).",
+            "isCorrect": true
+          },
+          {
+            "id": "ATA27_q20_opt2",
+            "text": "Two LVDTs (Linear Variable Differential Transducers).",
+            "isCorrect": false
+          },
+          {
+            "id": "ATA27_q20_opt3",
+            "text": "One pressure switch and a torque limiter.",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Bộ chấp hành cân bằng bánh lái đuôi sử dụng 4 cảm biến góc quay RVDT (Rotary Variable Differential Transducers) để cung cấp tín hiệu phản hồi vị trí về máy tính FAC."
+      },
+      {
+        "id": "ATA27_q21",
+        "question": "How is the output shaft of the rudder trim actuator driven and monitored?",
+        "options": [
+          {
+            "id": "ATA27_q21_opt1",
+            "text": "By one of two DC motors via a torque limiter with position feedback from four RVDTs.",
+            "isCorrect": true
+          },
+          {
+            "id": "ATA27_q21_opt2",
+            "text": "By two hydraulic motors working in parallel with feedback from two LVDTs.",
+            "isCorrect": false
+          },
+          {
+            "id": "ATA27_q21_opt3",
+            "text": "By a single AC motor connected directly to the rudder pedals without a torque limiter.",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Trục đầu ra của bộ chấp hành rudder trim được dẫn động bởi 1 trong 2 mô-tơ điện một chiều (DC motors) qua bộ giới hạn mô-men xoắn (torque limiter) và được giám sát vị trí bởi 4 cảm biến RVDT."
+      },
+      {
+        "id": "ATA27_q22",
+        "question": "Rudder can get full travel range when aircraft speed is:",
+        "options": [
+          {
+            "id": "ATA27_q22_opt1",
+            "text": "Under 160 knots.",
+            "isCorrect": true
+          },
+          {
+            "id": "ATA27_q22_opt2",
+            "text": "Above 250 knots.",
+            "isCorrect": false
+          },
+          {
+            "id": "ATA27_q22_opt3",
+            "text": "Between 180 and 300 knots.",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Bánh lái đuôi (rudder) chỉ đạt toàn bộ biên độ hành trình tối đa khi tốc độ máy bay dưới 160 knots; ở tốc độ cao hơn, bộ giới hạn hành trình (RTLU) tự động thu hẹp góc lệch để bảo vệ kết cấu đuôi."
+      },
+      {
+        "id": "ATA27_q23",
+        "question": "What is the maximum rudder deflection on the A320?",
+        "options": [
+          {
+            "id": "ATA27_q23_opt1",
+            "text": "25 degrees.",
+            "isCorrect": true
+          },
+          {
+            "id": "ATA27_q23_opt2",
+            "text": "15 degrees.",
+            "isCorrect": false
+          },
+          {
+            "id": "ATA27_q23_opt3",
+            "text": "35 degrees.",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Theo tài liệu đề cương huấn luyện, góc lệch tối đa của bánh lái đuôi (rudder) trên A320 là 25° (lưu ý: một số tài liệu/cấu hình tàu bay ghi giới hạn ±30° ở tốc độ thấp — cần đối chiếu AMM cụ thể theo MSN khi thực hành)."
+      },
+      {
+        "id": "ATA27_q24",
+        "question": "Which yaw damper servo actuator is controlled and monitored by FAC 1?",
+        "options": [
+          {
+            "id": "ATA27_q24_opt1",
+            "text": "Green servo actuator.",
+            "isCorrect": true
+          },
+          {
+            "id": "ATA27_q24_opt2",
+            "text": "Blue servo actuator.",
+            "isCorrect": false
+          },
+          {
+            "id": "ATA27_q24_opt3",
+            "text": "Yellow servo actuator.",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Máy tính FAC 1 chịu trách nhiệm điều khiển và giám sát bộ chấp hành giảm chấn lệch hướng (yaw damper servo actuator) thuộc hệ thống thủy lực Green (FAC 2 quản lý bộ chấp hành hệ thống Yellow)."
+      },
+      {
+        "id": "ATA27_q25",
+        "question": "How does the yaw damper servo actuator operate in active mode?",
+        "options": [
+          {
+            "id": "ATA27_q25_opt1",
+            "text": "Both solenoid valves are energized and servo valve outputs are connected to the selector valve.",
+            "isCorrect": true
+          },
+          {
+            "id": "ATA27_q25_opt2",
+            "text": "Only one solenoid valve is energized while the selector valve remains bypassed to return.",
+            "isCorrect": false
+          },
+          {
+            "id": "ATA27_q25_opt3",
+            "text": "Both solenoid valves are de-energized to isolate hydraulic pressure from the piston.",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Ở chế độ hoạt động (active mode) của bộ chấp hành yaw damper, cả hai van điện từ (solenoid valves) đều được cấp điện và đầu ra của van servo được kết nối tới van chuyển mạch (selector valve)."
+      },
+      {
+        "id": "ATA27_q26",
+        "question": "What is the function of the pressure switch in the yaw damper actuator?",
+        "options": [
+          {
+            "id": "ATA27_q26_opt1",
+            "text": "It senses any difference in position between the two selector valves.",
+            "isCorrect": true
+          },
+          {
+            "id": "ATA27_q26_opt2",
+            "text": "It regulates system hydraulic pressure before entering the servo valve.",
+            "isCorrect": false
+          },
+          {
+            "id": "ATA27_q26_opt3",
+            "text": "It measures the aerodynamic load acting on the rudder surface.",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Công tắc áp suất (pressure switch) trong bộ chấp hành yaw damper có nhiệm vụ phát hiện sự sai khác vị trí giữa hai van chuyển mạch (selector valves) để báo lỗi giám sát."
+      },
+      {
+        "id": "ATA27_q27",
+        "question": "Which flight control computers command speed brake function in flight?",
+        "options": [
+          {
+            "id": "ATA27_q27_opt1",
+            "text": "SEC 1 and SEC 3.",
+            "isCorrect": true
+          },
+          {
+            "id": "ATA27_q27_opt2",
+            "text": "ELAC 1 and ELAC 2.",
+            "isCorrect": false
+          },
+          {
+            "id": "ATA27_q27_opt3",
+            "text": "FAC 1 and FAC 2.",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Chức năng phanh khí động trên không (speed brakes — dùng Spoilers 2, 3 và 4) do hai máy tính SEC 1 (điều khiển Spoilers 3, 4) và SEC 3 (điều khiển Spoiler 2) chỉ huy."
+      },
+      {
+        "id": "ATA27_q28",
+        "question": "What happens when both roll and speed brake orders exceed a surface maximum deflection limit?",
+        "options": [
+          {
+            "id": "ATA27_q28_opt1",
+            "text": "The symmetrical spoiler surface is retracted to maintain roll control.",
+            "isCorrect": true
+          },
+          {
+            "id": "ATA27_q28_opt2",
+            "text": "The roll order is inhibited to maintain full speed brake effectiveness.",
+            "isCorrect": false
+          },
+          {
+            "id": "ATA27_q28_opt3",
+            "text": "Both spoiler surfaces lock at the maximum limit until the speed brake lever is stowed.",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Khi tổng lệnh nghiêng (roll) và phanh khí động (speed brake) vượt quá góc lệch tối đa của một tấm spoiler, tấm spoiler đối xứng bên cánh kia sẽ tự thu bớt xuống để duy trì đủ hiệu quả điều khiển roll."
+      },
+      {
+        "id": "ATA27_q29",
+        "question": "When all conditions are met, ground spoilers deflect to a maximum angle of:",
+        "options": [
+          {
+            "id": "ATA27_q29_opt1",
+            "text": "50 degrees.",
+            "isCorrect": true
+          },
+          {
+            "id": "ATA27_q29_opt2",
+            "text": "25 degrees.",
+            "isCorrect": false
+          },
+          {
+            "id": "ATA27_q29_opt3",
+            "text": "35 degrees.",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Khi đáp ứng đủ các điều kiện kích hoạt trên mặt đất, các tấm ground spoilers mở tối đa tới góc 50°."
+      },
+      {
+        "id": "ATA27_q30",
+        "question": "What triggers the SFCC to generate drive commands for flap extend or retract?",
+        "options": [
+          {
+            "id": "ATA27_q30_opt1",
+            "text": "When CSU (Command Sensor Unit) issues a new demand and both SFCC lanes agree on the command signal.",
+            "isCorrect": true
+          },
+          {
+            "id": "ATA27_q30_opt2",
+            "text": "When LGCIU detects landing gear extension and sends a direct command to the hydraulic motors.",
+            "isCorrect": false
+          },
+          {
+            "id": "ATA27_q30_opt3",
+            "text": "When only one SFCC lane receives a signal from the flap disconnect sensor.",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Máy tính điều khiển cánh tà SFCC chỉ phát lệnh dẫn động thả/thu cánh tà khi khối cảm biến lệnh CSU (Command Sensor Unit) phát ra yêu cầu mới và cả hai kênh của SFCC cùng đồng thuận tín hiệu lệnh đó."
+      },
+      {
+        "id": "ATA27_q31",
+        "question": "What is the function of the pressure-off brake (POB) on flaps?",
+        "options": [
+          {
+            "id": "ATA27_q31_opt1",
+            "text": "When hydraulic power is not available, the pressure-off brake applies to lock the flaps.",
+            "isCorrect": true
+          },
+          {
+            "id": "ATA27_q31_opt2",
+            "text": "When hydraulic power is lost, the pressure-off brake releases to allow manual flap retraction.",
+            "isCorrect": false
+          },
+          {
+            "id": "ATA27_q31_opt3",
+            "text": "It regulates hydraulic flow speed during normal flap extension and retraction.",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Phanh mất áp POB (Pressure-Off Brake) trong cụm dẫn động cánh tà tự động hãm khi mất áp suất thủy lực nhằm khóa cố định vị trí cánh tà, không để lực khí động đẩy lệch."
+      },
+      {
+        "id": "ATA27_q32",
+        "question": "What occurs when only the green hydraulic motor operates during flap extension due to SFCC 2 flap failure?",
+        "options": [
+          {
+            "id": "ATA27_q32_opt1",
+            "text": "The green motor provides full torque at half speed via the differential gearbox.",
+            "isCorrect": true
+          },
+          {
+            "id": "ATA27_q32_opt2",
+            "text": "The green motor provides half torque at double speed via the T-gearbox.",
+            "isCorrect": false
+          },
+          {
+            "id": "ATA27_q32_opt3",
+            "text": "Flap extension is completely inhibited until the yellow hydraulic motor takes over.",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Khi chỉ còn mô-tơ thủy lực hệ thống Green hoạt động (do hỏng kênh flap của SFCC 2 / hệ thống Yellow), thông qua hộp số vi sai (differential gearbox), mô-tơ Green vẫn cấp đủ mô-men xoắn toàn phần nhưng tốc độ di chuyển cánh tà giảm còn một nửa."
+      },
+      {
+        "id": "ATA27_q33",
+        "question": "Which gearbox in the slat system changes torque shaft alignment by 90 degrees?",
+        "options": [
+          {
+            "id": "ATA27_q33_opt1",
+            "text": "T-gearbox located in each wing.",
+            "isCorrect": true
+          },
+          {
+            "id": "ATA27_q33_opt2",
+            "text": "Differential gearbox inside the PCU.",
+            "isCorrect": false
+          },
+          {
+            "id": "ATA27_q33_opt3",
+            "text": "Angle gearbox mounted at the wing tip brake.",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Hộp số chữ T (T-gearbox) lắp trong mỗi bên cánh có nhiệm vụ đổi hướng trục truyền mô-men xoắn đi một góc 90° trong hệ thống truyền động cánh tà trước (slats)."
+      },
+      {
+        "id": "ATA27_q34",
+        "question": "What is the function of slat tracks T1 and T4 on slat 1?",
+        "options": [
+          {
+            "id": "ATA27_q34_opt1",
+            "text": "They prevent slat loss in case of attachment failure.",
+            "isCorrect": true
+          },
+          {
+            "id": "ATA27_q34_opt2",
+            "text": "They provide electrical feedback to the SFCC for slat position monitoring.",
+            "isCorrect": false
+          },
+          {
+            "id": "ATA27_q34_opt3",
+            "text": "They drive the rotary actuators during asymmetric slat operation.",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Các thanh ray T1 và T4 trên tấm Slat 1 đóng vai trò ray giữ an toàn, ngăn không cho tấm slat bị rơi mất nếu xảy ra hỏng/gãy liên kết gắn chính."
+      },
+      {
+        "id": "ATA27_q35",
+        "question": "What is the function of the wing tip brake?",
+        "options": [
+          {
+            "id": "ATA27_q35_opt1",
+            "text": "Stop and lock transmission during detected abnormal events.",
+            "isCorrect": true
+          },
+          {
+            "id": "ATA27_q35_opt2",
+            "text": "Synchronize the rotation speed of the green and yellow hydraulic motors.",
+            "isCorrect": false
+          },
+          {
+            "id": "ATA27_q35_opt3",
+            "text": "Absorb aerodynamic flutter at the wing tip during high-speed flight.",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Phanh đầu mút cánh (Wing Tip Brake - WTB) có chức năng dừng khẩn cấp và khóa cứng hệ thống trục truyền động khi SFCC phát hiện tình trạng bất thường (bất đối xứng, vượt tốc, trôi không lệnh hoặc đứt trục)."
+      },
+      {
+        "id": "ATA27_q36",
+        "question": "What is the purpose of the Asymmetry Position Pick-Off Unit (APPU) in the slat system?",
+        "options": [
+          {
+            "id": "ATA27_q36_opt1",
+            "text": "To give actual slat position to SFCC for asymmetry detection.",
+            "isCorrect": true
+          },
+          {
+            "id": "ATA27_q36_opt2",
+            "text": "To transmit flap lever demand from the cockpit to the PCU.",
+            "isCorrect": false
+          },
+          {
+            "id": "ATA27_q36_opt3",
+            "text": "To measure hydraulic pressure differential between left and right wing actuators.",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Khối cảm biến vị trí bất đối xứng APPU (Asymmetry Position Pick-Off Unit) gửi giá trị vị trí thực tế của slats (tại đầu mút hai cánh) về SFCC để so sánh phát hiện bất đối xứng trái/phải."
+      },
+      {
+        "id": "ATA27_q37",
+        "question": "What is the purpose of the flap disconnect sensor installed in the flap interconnecting strut?",
+        "options": [
+          {
+            "id": "ATA27_q37_opt1",
+            "text": "Detect disconnection between the inner and outer flap.",
+            "isCorrect": true
+          },
+          {
+            "id": "ATA27_q37_opt2",
+            "text": "Measure the angle of deflection of the inner flap relative to the fuselage.",
+            "isCorrect": false
+          },
+          {
+            "id": "ATA27_q37_opt3",
+            "text": "Monitor the mechanical wear of the flap track rollers.",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Cảm biến phát hiện tách rời cánh tà (flap disconnect sensor) gắn trên thanh nối trung gian (interconnecting strut) có nhiệm vụ phát hiện sự ngắt kết nối cơ khí giữa cánh tà trong (inner flap) và cánh tà ngoài (outer flap)."
+      },
+      {
+        "id": "ATA27_q38",
+        "question": "What is the role of the LGCIU in the slat/flap control system?",
+        "options": [
+          {
+            "id": "ATA27_q38_opt1",
+            "text": "Send proximity sensor signals to SFCC for logic processing.",
+            "isCorrect": true
+          },
+          {
+            "id": "ATA27_q38_opt2",
+            "text": "Directly command the hydraulic motors inside the flap PCU.",
+            "isCorrect": false
+          },
+          {
+            "id": "ATA27_q38_opt3",
+            "text": "Reset the wing tip brakes automatically after landing.",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Trong hệ thống điều khiển slat/flap, máy tính LGCIU thu nhận và chuyển các tín hiệu từ cảm biến tiệm cận (proximity sensors) tới SFCC để phục vụ xử lý logic điều khiển và giám sát."
+      },
+      {
+        "id": "ATA27_q39",
+        "question": "Where can the wing tip brake be reset?",
+        "options": [
+          {
+            "id": "ATA27_q39_opt1",
+            "text": "Only on ground via CFDS.",
+            "isCorrect": true
+          },
+          {
+            "id": "ATA27_q39_opt2",
+            "text": "In flight via the SFCC reset pushbutton on the overhead panel.",
+            "isCorrect": false
+          },
+          {
+            "id": "ATA27_q39_opt3",
+            "text": "Automatically when the slat/flap lever is returned to position 0.",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Phanh đầu mút cánh (Wing Tip Brake) chỉ được phép mở khóa cài đặt lại (reset) trên mặt đất thông qua hệ thống kiểm tra bảo dưỡng CFDS để đảm bảo an toàn sau khi đã kiểm tra nguyên nhân lỗi."
+      },
+      {
+        "id": "ATA27_q40",
+        "question": "Signals from flap disconnect sensors fitted on interconnecting struts between inner and outer flaps are sent to:",
+        "options": [
+          {
+            "id": "ATA27_q40_opt1",
+            "text": "LGCIU (Landing Gear Control and Interface Unit).",
+            "isCorrect": true
+          },
+          {
+            "id": "ATA27_q40_opt2",
+            "text": "ELAC (Elevator Aileron Computer).",
+            "isCorrect": false
+          },
+          {
+            "id": "ATA27_q40_opt3",
+            "text": "FAC (Flight Augmentation Computer).",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Tín hiệu từ các cảm biến phát hiện tách rời cánh tà (flap disconnect sensors) lắp trên thanh nối giữa cánh tà trong và cánh tà ngoài được gửi trực tiếp về khối LGCIU (Landing Gear Control and Interface Unit)."
+      }
+    ]
+  },
+  {
+    "code": "ATA36",
+    "shortLabel": "ATA 36",
+    "label": "ATA 36: Pneumatic",
+    "questions": [
+      {
+        "id": "ATA36_q1",
+        "question": "What is the main purpose of the aircraft pneumatic system?",
+        "options": [
+          {
+            "id": "ATA36_q1_opt1",
+            "text": "Supply high-pressure air for air conditioning and engine start.",
+            "isCorrect": true
+          },
+          {
+            "id": "ATA36_q1_opt2",
+            "text": "Supply hydraulic pressure for flight control surfaces and landing gear.",
+            "isCorrect": false
+          },
+          {
+            "id": "ATA36_q1_opt3",
+            "text": "Supply electrical power for avionics and cabin lighting.",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Hệ thống khí nén (ATA 36) cung cấp không khí cao áp (bleed air) cho hệ thống điều hòa không khí (air conditioning), khởi động động cơ (engine start), chống băng cánh (wing anti-ice), tạo áp bình nước sạch và bình thủy lực."
+      },
+      {
+        "id": "ATA36_q2",
+        "question": "Which valve supplies bleed air from the HP stage when engines are at low power?",
+        "options": [
+          {
+            "id": "ATA36_q2_opt1",
+            "text": "High Pressure Bleed Valve (HPV).",
+            "isCorrect": true
+          },
+          {
+            "id": "ATA36_q2_opt2",
+            "text": "Intermediate Pressure Check Valve (IPCV).",
+            "isCorrect": false
+          },
+          {
+            "id": "ATA36_q2_opt3",
+            "text": "Overpressure Valve (OPV).",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Khi động cơ hoạt động ở chế độ công suất thấp (như chạy không tải hoặc giảm độ cao) khiến áp suất tầng trung áp (IP) không đủ, van trích khí cao áp HPV (High Pressure Bleed Valve) sẽ mở để lấy khí nén từ tầng cao áp (HP)."
+      },
+      {
+        "id": "ATA36_q3",
+        "question": "What happens to the HPV when intermediate pressure (IP) is sufficient?",
+        "options": [
+          {
+            "id": "ATA36_q3_opt1",
+            "text": "It closes to prevent unnecessary use of HP air.",
+            "isCorrect": true
+          },
+          {
+            "id": "ATA36_q3_opt2",
+            "text": "It opens fully to increase total bleed air temperature.",
+            "isCorrect": false
+          },
+          {
+            "id": "ATA36_q3_opt3",
+            "text": "It transfers control directly to the Fan Air Valve (FAV).",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Khi áp suất từ tầng trung áp (IP) đã đủ đáp ứng nhu cầu, van HPV tự động đóng lại để tránh trích khí không cần thiết từ tầng cao áp (HP), giúp tiết kiệm nhiên liệu và giảm tải nhiệt cho động cơ."
+      },
+      {
+        "id": "ATA36_q4",
+        "question": "What is the function of the PRV (Pressure Regulating Valve) in the engine bleed system?",
+        "options": [
+          {
+            "id": "ATA36_q4_opt1",
+            "text": "Regulate and shut off bleed air supply.",
+            "isCorrect": true
+          },
+          {
+            "id": "ATA36_q4_opt2",
+            "text": "Measure bleed air temperature at the precooler outlet.",
+            "isCorrect": false
+          },
+          {
+            "id": "ATA36_q4_opt3",
+            "text": "Vent excess air from the APU directly overboard.",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Van điều áp PRV (Pressure Regulating Valve) đảm nhiệm hai chức năng chính: điều chỉnh ổn định áp suất khí trích xuống mức quy định trước khi cấp vào hệ thống và đóng ngắt hoàn toàn nguồn khí trích khi cần thiết."
+      },
+      {
+        "id": "ATA36_q5",
+        "question": "What regulates the temperature of engine bleed air?",
+        "options": [
+          {
+            "id": "ATA36_q5_opt1",
+            "text": "Fan Air Valve (FAV) and precooler.",
+            "isCorrect": true
+          },
+          {
+            "id": "ATA36_q5_opt2",
+            "text": "Crossbleed valve and Overpressure Valve (OPV).",
+            "isCorrect": false
+          },
+          {
+            "id": "ATA36_q5_opt3",
+            "text": "High Pressure Bleed Valve (HPV) and IP check valve.",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Nhiệt độ khí trích động cơ được điều hòa nhờ bộ trao đổi nhiệt làm mát sơ bộ (precooler) kết hợp với van khí quạt FAV (Fan Air Valve) điều tiết lượng khí mát từ quạt động cơ đi qua precooler."
+      },
+      {
+        "id": "ATA36_q6",
+        "question": "Where is APU bleed air connected in the pneumatic system?",
+        "options": [
+          {
+            "id": "ATA36_q6_opt1",
+            "text": "Left side of the crossbleed valve.",
+            "isCorrect": true
+          },
+          {
+            "id": "ATA36_q6_opt2",
+            "text": "Right side of the crossbleed valve.",
+            "isCorrect": false
+          },
+          {
+            "id": "ATA36_q6_opt3",
+            "text": "Directly downstream of the right engine PRV.",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Đường khí nén trích từ APU (qua APU Bleed Valve) được nối trực tiếp vào nhánh bên trái (left side) của van thông khí ngang (crossbleed valve); muốn cấp khí sang nhánh phải cần mở crossbleed valve."
+      },
+      {
+        "id": "ATA36_q7",
+        "question": "What is the role of the crossbleed valve?",
+        "options": [
+          {
+            "id": "ATA36_q7_opt1",
+            "text": "Connect or isolate the left and right bleed systems.",
+            "isCorrect": true
+          },
+          {
+            "id": "ATA36_q7_opt2",
+            "text": "Regulate bleed air temperature before entering the air conditioning packs.",
+            "isCorrect": false
+          },
+          {
+            "id": "ATA36_q7_opt3",
+            "text": "Prevent reverse airflow from the HP stage into the IP stage.",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Van thông khí ngang (crossbleed valve) dùng để nối thông hai nhánh khí nén trái và phải (như khi dùng APU cấp khí cho cả hai bên hoặc khởi động chéo động cơ) hoặc cô lập hai nhánh độc lập với nhau."
+      },
+      {
+        "id": "ATA36_q8",
+        "question": "For CFM56, which areas of the aircraft are protected by the pneumatic system leak detection loop?",
+        "options": [
+          {
+            "id": "ATA36_q8_opt1",
+            "text": "Pylon, wing, and APU supply duct.",
+            "isCorrect": true
+          },
+          {
+            "id": "ATA36_q8_opt2",
+            "text": "Vertical stabilizer, radome, and cargo hold.",
+            "isCorrect": false
+          },
+          {
+            "id": "ATA36_q8_opt3",
+            "text": "Main landing gear bay, tail cone, and fuel tanks.",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Trên động cơ CFM56, hệ thống vòng dây phát hiện rò rỉ khí nóng (leak detection loop) bảo vệ 3 khu vực chính: giá treo động cơ (pylon — vòng kép), cánh (wing — vòng kép) và ống dẫn khí cấp từ APU (APU supply duct — vòng đơn)."
+      },
+      {
+        "id": "ATA36_q9",
+        "question": "What is the function of the leak detection loop in the pneumatic system?",
+        "options": [
+          {
+            "id": "ATA36_q9_opt1",
+            "text": "To detect leaks along hot air supply ducts and send signals to the BMC.",
+            "isCorrect": true
+          },
+          {
+            "id": "ATA36_q9_opt2",
+            "text": "To regulate bleed air pressure during engine start.",
+            "isCorrect": false
+          },
+          {
+            "id": "ATA36_q9_opt3",
+            "text": "To automatically open the crossbleed valve during single-pack operation.",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Các vòng dây phát hiện rò rỉ (leak detection loops) lắp dọc theo các đường ống dẫn khí nóng nhằm phát hiện quá nhiệt do rò rỉ khí và gửi tín hiệu về máy tính giám sát khí trích BMC (Bleed Monitoring Computer) để cảnh báo và cô lập."
+      },
+      {
+        "id": "ATA36_q10",
+        "question": "How is engine bleed air temperature regulated?",
+        "options": [
+          {
+            "id": "ATA36_q10_opt1",
+            "text": "By modulating fan discharge air through the precooler.",
+            "isCorrect": true
+          },
+          {
+            "id": "ATA36_q10_opt2",
+            "text": "By mixing HP bleed air with cabin exhaust air.",
+            "isCorrect": false
+          },
+          {
+            "id": "ATA36_q10_opt3",
+            "text": "By throttling the fuel flow to the engine combustion chamber.",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Nhiệt độ khí trích động cơ được điều chỉnh bằng cách điều tiết lưu lượng không khí mát lấy từ luồng xả quạt (fan discharge air) qua van FAV đi qua bộ làm mát sơ bộ (precooler)."
+      },
+      {
+        "id": "ATA36_q11",
+        "question": "For CFM56, the HPV regulates air supply at what pressure?",
+        "options": [
+          {
+            "id": "ATA36_q11_opt1",
+            "text": "Between 8 and 36 PSI.",
+            "isCorrect": true
+          },
+          {
+            "id": "ATA36_q11_opt2",
+            "text": "Between 45 and 75 PSI.",
+            "isCorrect": false
+          },
+          {
+            "id": "ATA36_q11_opt3",
+            "text": "Between 100 and 120 PSI.",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Trên động cơ CFM56, van trích khí cao áp HPV điều tiết áp suất khí cấp trong dải từ 8 đến 36 PSI khi áp suất tầng IP chưa đủ."
+      },
+      {
+        "id": "ATA36_q12",
+        "question": "For CFM56, how is the HPV forced to close?",
+        "options": [
+          {
+            "id": "ATA36_q12_opt1",
+            "text": "Via the sense line between the PRV and HPV.",
+            "isCorrect": true
+          },
+          {
+            "id": "ATA36_q12_opt2",
+            "text": "By an electric solenoid commanded directly by the FADEC.",
+            "isCorrect": false
+          },
+          {
+            "id": "ATA36_q12_opt3",
+            "text": "By a mechanical linkage connected to the thrust lever.",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Trên động cơ CFM56, khi van PRV đóng lại, tín hiệu áp suất khí nén truyền qua đường ống cảm nhận (sense line) nối giữa PRV và HPV sẽ cưỡng bức đóng van HPV theo."
+      },
+      {
+        "id": "ATA36_q13",
+        "question": "For CFM56, at what pressure does the OPV (Overpressure Valve) start to close?",
+        "options": [
+          {
+            "id": "ATA36_q13_opt1",
+            "text": "75 PSI.",
+            "isCorrect": true
+          },
+          {
+            "id": "ATA36_q13_opt2",
+            "text": "36 PSI.",
+            "isCorrect": false
+          },
+          {
+            "id": "ATA36_q13_opt3",
+            "text": "42 PSI.",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Trên động cơ CFM56, van chống quá áp OPV (Overpressure Valve) lắp phía sau PRV sẽ bắt đầu đóng khi áp suất hạ lưu tăng tới 75 PSI để bảo vệ hệ thống khí nén khỏi quá áp."
+      },
+      {
+        "id": "ATA36_q14",
+        "question": "For CFM56, the Fan Air Valve regulates fan flow to the precooler for bleed temperature regulation at what value?",
+        "options": [
+          {
+            "id": "ATA36_q14_opt1",
+            "text": "200°C.",
+            "isCorrect": true
+          },
+          {
+            "id": "ATA36_q14_opt2",
+            "text": "120°C.",
+            "isCorrect": false
+          },
+          {
+            "id": "ATA36_q14_opt3",
+            "text": "300°C.",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Trên động cơ CFM56, van khí quạt FAV điều tiết lượng khí mát qua precooler để duy trì nhiệt độ khí trích đầu ra ổn định ở mức 200°C."
+      },
+      {
+        "id": "ATA36_q15",
+        "question": "For CFM56, how is the Fan Air Valve controlled?",
+        "options": [
+          {
+            "id": "ATA36_q15_opt1",
+            "text": "Pneumatically controlled by the Control Thermostat (CT).",
+            "isCorrect": true
+          },
+          {
+            "id": "ATA36_q15_opt2",
+            "text": "Electrically driven by an AC motor controlled by the ELAC.",
+            "isCorrect": false
+          },
+          {
+            "id": "ATA36_q15_opt3",
+            "text": "Hydraulically actuated by the Green hydraulic system.",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Trên động cơ CFM56, van khí quạt FAV được điều khiển hoàn toàn bằng khí nén bởi bộ ổn nhiệt điều khiển CT (Control Thermostat) cảm nhận nhiệt độ khí đầu ra precooler."
+      },
+      {
+        "id": "ATA36_q16",
+        "question": "For LEAP, the PRV regulates bleed air at what pressure?",
+        "options": [
+          {
+            "id": "ATA36_q16_opt1",
+            "text": "42 ± 2 PSI.",
+            "isCorrect": true
+          },
+          {
+            "id": "ATA36_q16_opt2",
+            "text": "25 ± 2 PSI.",
+            "isCorrect": false
+          },
+          {
+            "id": "ATA36_q16_opt3",
+            "text": "75 ± 5 PSI.",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Trên động cơ LEAP-1A (A320neo/A321neo), van điều áp PRV điều tiết áp suất khí trích động cơ ổn định ở mức 42 ± 2 PSI."
+      },
+      {
+        "id": "ATA36_q17",
+        "question": "For LEAP, the HPV regulates air supply at what pressure?",
+        "options": [
+          {
+            "id": "ATA36_q17_opt1",
+            "text": "Between 18 and 65 PSI.",
+            "isCorrect": true
+          },
+          {
+            "id": "ATA36_q17_opt2",
+            "text": "Between 5 and 15 PSI.",
+            "isCorrect": false
+          },
+          {
+            "id": "ATA36_q17_opt3",
+            "text": "Between 80 and 110 PSI.",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Trên động cơ LEAP-1A, van trích khí cao áp HPV điều tiết áp suất khí cấp trong khoảng từ 18 đến 65 PSI."
+      },
+      {
+        "id": "ATA36_q18",
+        "question": "For LEAP, at what pressure does the OPV start to close?",
+        "options": [
+          {
+            "id": "ATA36_q18_opt1",
+            "text": "75 PSI.",
+            "isCorrect": true
+          },
+          {
+            "id": "ATA36_q18_opt2",
+            "text": "50 PSI.",
+            "isCorrect": false
+          },
+          {
+            "id": "ATA36_q18_opt3",
+            "text": "95 PSI.",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Tương tự CFM56, trên động cơ LEAP-1A van chống quá áp OPV bắt đầu đóng khi áp suất đạt ngưỡng 75 PSI để bảo vệ đường ống và thiết bị phía hạ lưu."
+      },
+      {
+        "id": "ATA36_q19",
+        "question": "Which BMC is the APU leak detection connected to?",
+        "options": [
+          {
+            "id": "ATA36_q19_opt1",
+            "text": "BMC 1 only.",
+            "isCorrect": true
+          },
+          {
+            "id": "ATA36_q19_opt2",
+            "text": "BMC 2 only.",
+            "isCorrect": false
+          },
+          {
+            "id": "ATA36_q19_opt3",
+            "text": "Both BMC 1 and BMC 2 simultaneously.",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Vòng dây phát hiện rò rỉ ống dẫn khí APU (vòng đơn — single loop) chỉ kết nối trực tiếp về máy tính BMC 1."
+      },
+      {
+        "id": "ATA36_q20",
+        "question": "The APU bleed valve does NOT close with which leak signal?",
+        "options": [
+          {
+            "id": "ATA36_q20_opt1",
+            "text": "Right wing leak.",
+            "isCorrect": true
+          },
+          {
+            "id": "ATA36_q20_opt2",
+            "text": "Left wing leak.",
+            "isCorrect": false
+          },
+          {
+            "id": "ATA36_q20_opt3",
+            "text": "APU supply duct leak.",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Khi xảy ra rò rỉ ở cánh phải (Right wing leak), van thông khí ngang (crossbleed valve) tự động đóng để cô lập nhánh phải nên van APU bleed (nối ở nhánh trái) không đóng và vẫn cấp khí cho bên trái; còn rò rỉ cánh trái hoặc ống cấp APU sẽ làm đóng APU bleed valve."
+      },
+      {
+        "id": "ATA36_q21",
+        "question": "On the A320/A321neo, the backup channel of BMC 1 can:",
+        "options": [
+          {
+            "id": "ATA36_q21_opt1",
+            "text": "Fully control the right engine bleed system.",
+            "isCorrect": true
+          },
+          {
+            "id": "ATA36_q21_opt2",
+            "text": "Only monitor the APU bleed valve without controlling engine bleed.",
+            "isCorrect": false
+          },
+          {
+            "id": "ATA36_q21_opt3",
+            "text": "Automatically open the crossbleed valve during an engine fire.",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Trên dòng A320/A321neo, khi BMC 2 hỏng, kênh dự phòng (backup channel) của BMC 1 có thể đảm nhiệm điều khiển đầy đủ hệ thống khí trích của động cơ phải."
+      }
+    ]
+  },
+  {
+    "code": "ATA21",
+    "shortLabel": "ATA 21",
+    "label": "ATA 21: Air Conditioning",
+    "questions": [
+      {
+        "id": "ATA21_q1",
+        "question": "What action does the pack controller perform to regulate pack outlet temperature?",
+        "options": [
+          {
+            "id": "ATA21_q1_opt1",
+            "text": "It modulates the bypass valve and ram air inlet door.",
+            "isCorrect": true
+          },
+          {
+            "id": "ATA21_q1_opt2",
+            "text": "It adjusts the outflow valve and the trim air pressure regulating valve.",
+            "isCorrect": false
+          },
+          {
+            "id": "ATA21_q1_opt3",
+            "text": "It shuts off the flow control valve and opens the emergency ram air inlet flap.",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Bộ điều khiển Pack (pack controller) điều chỉnh nhiệt độ khí đầu ra của Pack bằng cách điều tiết đồng thời độ mở của van nhánh tắt (bypass valve — pha thêm khí nóng) và cửa nạp khí động làm mát (ram air inlet door — tăng/giảm lượng gió mát qua bộ trao đổi nhiệt)."
+      },
+      {
+        "id": "ATA21_q2",
+        "question": "How does the zone controller regulate warmer temperature in a specific cabin zone?",
+        "options": [
+          {
+            "id": "ATA21_q2_opt1",
+            "text": "It opens the trim air valve to mix hot air with conditioned air.",
+            "isCorrect": true
+          },
+          {
+            "id": "ATA21_q2_opt2",
+            "text": "It closes the pack bypass valve to increase cooling through the heat exchanger.",
+            "isCorrect": false
+          },
+          {
+            "id": "ATA21_q2_opt3",
+            "text": "It increases the speed of the cabin recirculation fans in the mixer unit.",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Để làm ấm một vùng cabin cụ thể, bộ điều khiển vùng (zone controller) ra lệnh mở van khí nóng bổ sung (trim air valve) của vùng đó để pha thêm khí trích nóng vào dòng khí lạnh từ mixer unit."
+      },
+      {
+        "id": "ATA21_q3",
+        "question": "Which component provides automatic control of the outflow valve during normal cabin pressurization operation?",
+        "options": [
+          {
+            "id": "ATA21_q3_opt1",
+            "text": "Two CPCs (Cabin Pressure Controllers), each operating one electric motor.",
+            "isCorrect": true
+          },
+          {
+            "id": "ATA21_q3_opt2",
+            "text": "Two AEVCs (Avionics Equipment Ventilation Computers) operating in active/standby mode.",
+            "isCorrect": false
+          },
+          {
+            "id": "ATA21_q3_opt3",
+            "text": "A single Cargo Ventilation Controller (CVC) connected to the third motor.",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Trong chế độ điều áp tự động bình thường, van xả áp (outflow valve) do 2 bộ điều khiển áp suất cabin CPC (Cabin Pressure Controllers) đảm nhiệm, trong đó mỗi CPC điều khiển một mô-tơ điện riêng (1 hoạt động, 1 dự phòng và tự luân phiên theo từng chuyến bay)."
+      },
+      {
+        "id": "ATA21_q4",
+        "question": "What happens if both automatic pressurization systems fail in flight?",
+        "options": [
+          {
+            "id": "ATA21_q4_opt1",
+            "text": "The outflow valve can be controlled manually using the third motor.",
+            "isCorrect": true
+          },
+          {
+            "id": "ATA21_q4_opt2",
+            "text": "The outflow valve automatically locks in the fully open position.",
+            "isCorrect": false
+          },
+          {
+            "id": "ATA21_q4_opt3",
+            "text": "The safety device opens the emergency ram air inlet flap to depressurize the cabin.",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Nếu cả hai hệ thống điều áp tự động (CPC 1 và CPC 2) cùng hỏng trong khi bay, phi công chuyển sang chế độ thủ công (MAN) để điều khiển trực tiếp van xả áp outflow valve thông qua mô-tơ điện thứ 3."
+      },
+      {
+        "id": "ATA21_q5",
+        "question": "What does the Avionics Equipment Ventilation Computer (AEVC) use to determine ventilation configuration?",
+        "options": [
+          {
+            "id": "ATA21_q5_opt1",
+            "text": "Fuselage skin temperature and flight/ground status.",
+            "isCorrect": true
+          },
+          {
+            "id": "ATA21_q5_opt2",
+            "text": "Cabin differential pressure and pack outlet temperature.",
+            "isCorrect": false
+          },
+          {
+            "id": "ATA21_q5_opt3",
+            "text": "Engine bleed pressure and crossbleed valve position.",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Máy tính thông gió thiết bị điện tử AEVC (Avionics Equipment Ventilation Computer) xác định cấu hình thông gió (mở, đóng hay trung gian) dựa vào nhiệt độ vỏ thân máy bay (fuselage skin temperature) và trạng thái máy bay đang bay hay trên mặt đất (flight/ground status)."
+      },
+      {
+        "id": "ATA21_q6",
+        "question": "What occurs in the closed-circuit configuration of the avionics ventilation system?",
+        "options": [
+          {
+            "id": "ATA21_q6_opt1",
+            "text": "The skin valves close and air is cooled through the skin heat exchanger.",
+            "isCorrect": true
+          },
+          {
+            "id": "ATA21_q6_opt2",
+            "text": "The skin valves open fully to vent hot avionics air directly overboard.",
+            "isCorrect": false
+          },
+          {
+            "id": "ATA21_q6_opt3",
+            "text": "The extract fan shuts off and conditioned air is supplied directly from Pack 2.",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Ở cấu hình mạch kín (closed-circuit — thường khi đang bay hoặc nhiệt độ vỏ thân thấp), các van vỏ (skin inlet và extract valves) đóng lại, luồng khí nóng từ khoang thiết bị điện tử được tuần hoàn và làm mát thông qua bộ trao đổi nhiệt vỏ thân (skin heat exchanger)."
+      },
+      {
+        "id": "ATA21_q7",
+        "question": "How many motors does the outflow valve have?",
+        "options": [
+          {
+            "id": "ATA21_q7_opt1",
+            "text": "Three (3) motors.",
+            "isCorrect": true
+          },
+          {
+            "id": "ATA21_q7_opt2",
+            "text": "Two (2) motors.",
+            "isCorrect": false
+          },
+          {
+            "id": "ATA21_q7_opt3",
+            "text": "Four (4) motors.",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Van xả áp cabin (outflow valve) trên A320/A321 được trang bị tổng cộng 3 mô-tơ điện độc lập: 2 mô-tơ cho điều khiển tự động (từ CPC 1 và CPC 2) và 1 mô-tơ cho điều khiển thủ công (MAN)."
+      },
+      {
+        "id": "ATA21_q8",
+        "question": "At which cabin altitude does the safety device in the outflow valve close the valve?",
+        "options": [
+          {
+            "id": "ATA21_q8_opt1",
+            "text": "15,000 ft.",
+            "isCorrect": true
+          },
+          {
+            "id": "ATA21_q8_opt2",
+            "text": "10,000 ft.",
+            "isCorrect": false
+          },
+          {
+            "id": "ATA21_q8_opt3",
+            "text": "25,000 ft.",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Cơ cấu an toàn tích hợp trên van xả áp (outflow valve) sẽ tự động đóng kín van khi độ cao áp suất cabin đạt ngưỡng 15.000 ft nhằm ngăn cabin tiếp tục mất áp suất quá giới hạn an toàn."
+      },
+      {
+        "id": "ATA21_q9",
+        "question": "What controls the extract fan and isolation valves for cargo compartment ventilation?",
+        "options": [
+          {
+            "id": "ATA21_q9_opt1",
+            "text": "Cargo Ventilation Controller (CVC).",
+            "isCorrect": true
+          },
+          {
+            "id": "ATA21_q9_opt2",
+            "text": "Cabin Pressure Controller (CPC).",
+            "isCorrect": false
+          },
+          {
+            "id": "ATA21_q9_opt3",
+            "text": "Air Conditioning System Controller (ACSC).",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Bộ điều khiển thông gió khoang hàng CVC (Cargo Ventilation Controller) có nhiệm vụ điều khiển quạt hút (extract fan) và các van cô lập (isolation valves) của hệ thống thông gió khoang hàng."
+      },
+      {
+        "id": "ATA21_q10",
+        "question": "Why is it not possible to cool the cargo compartment directly during flight?",
+        "options": [
+          {
+            "id": "ATA21_q10_opt1",
+            "text": "There is no direct air conditioning supply to the cargo compartment.",
+            "isCorrect": true
+          },
+          {
+            "id": "ATA21_q10_opt2",
+            "text": "The cargo isolation valves automatically lock closed above 10,000 ft.",
+            "isCorrect": false
+          },
+          {
+            "id": "ATA21_q10_opt3",
+            "text": "The extract fan only operates when the aircraft is on the ground.",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Không thể làm lạnh trực tiếp khoang hàng trong khi bay vì khoang hàng không có đường cấp khí điều hòa trực tiếp từ Pack (chỉ hút khí từ khu vực cabin thông qua hệ thống thông gió tuần hoàn và quạt hút, hoặc sấy ấm bằng trim air nếu có tùy chọn)."
+      },
+      {
+        "id": "ATA21_q11",
+        "question": "What quantity of cabin air is mixed with the conditioned air from the packs in the mixer unit?",
+        "options": [
+          {
+            "id": "ATA21_q11_opt1",
+            "text": "37% to 51%.",
+            "isCorrect": true
+          },
+          {
+            "id": "ATA21_q11_opt2",
+            "text": "10% to 20%.",
+            "isCorrect": false
+          },
+          {
+            "id": "ATA21_q11_opt3",
+            "text": "75% to 85%.",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Tại buồng trộn (mixer unit), khoảng 37% đến 51% không khí tuần hoàn lọc sạch từ cabin (qua quạt recirculation) được trộn với không khí tươi đã làm lạnh từ các Pack trước khi phân phối lại vào khoang hành khách."
+      },
+      {
+        "id": "ATA21_q12",
+        "question": "What happens to the FCV (Flow Control Valve) during engine start when the crossbleed valve is open?",
+        "options": [
+          {
+            "id": "ATA21_q12_opt1",
+            "text": "It automatically closes and reopens 30 seconds after engine start.",
+            "isCorrect": true
+          },
+          {
+            "id": "ATA21_q12_opt2",
+            "text": "It modulates to maximum flow and locks open until takeoff.",
+            "isCorrect": false
+          },
+          {
+            "id": "ATA21_q12_opt3",
+            "text": "It remains open and transfers pressure regulation to the trim air valve.",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Khi khởi động động cơ trong lúc van thông khí ngang (crossbleed valve) đang mở, van điều khiển lưu lượng Pack (FCV) tự động đóng lại để ưu tiên toàn bộ áp suất khí nén cho khởi động động cơ và tự mở lại sau 30 giây kể từ khi động cơ khởi động xong."
+      },
+      {
+        "id": "ATA21_q13",
+        "question": "How do the ram air inlet flap and bypass valve operate to increase cooling?",
+        "options": [
+          {
+            "id": "ATA21_q13_opt1",
+            "text": "The ram air inlet flap opens more and the bypass valve closes more.",
+            "isCorrect": true
+          },
+          {
+            "id": "ATA21_q13_opt2",
+            "text": "The ram air inlet flap closes more and the bypass valve opens more.",
+            "isCorrect": false
+          },
+          {
+            "id": "ATA21_q13_opt3",
+            "text": "Both the ram air inlet flap and the bypass valve close completely.",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Để tăng hiệu quả làm mát tại Pack, cửa nạp gió làm mát (ram air inlet flap) mở rộng thêm để tăng lưu lượng gió qua các bộ trao đổi nhiệt, đồng thời van nhánh tắt (bypass valve) đóng bớt lại để giảm lượng khí nóng pha vào đầu ra."
+      },
+      {
+        "id": "ATA21_q14",
+        "question": "In case of complete pack controller failure, which component controls the pack outlet temperature at 15°C?",
+        "options": [
+          {
+            "id": "ATA21_q14_opt1",
+            "text": "Anti-ice valve.",
+            "isCorrect": true
+          },
+          {
+            "id": "ATA21_q14_opt2",
+            "text": "Trim air pressure regulating valve.",
+            "isCorrect": false
+          },
+          {
+            "id": "ATA21_q14_opt3",
+            "text": "Emergency ram air inlet flap.",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Khi bộ điều khiển Pack (pack controller) hỏng hoàn toàn, van chống đóng băng khí nén (anti-ice valve) hoạt động ở chế độ dự phòng cơ khí–khí nén để duy trì nhiệt độ khí đầu ra của Pack ở mức xấp xỉ 15°C."
+      },
+      {
+        "id": "ATA21_q15",
+        "question": "In which condition does the FCV automatically close due to internal system protection logic?",
+        "options": [
+          {
+            "id": "ATA21_q15_opt1",
+            "text": "Compressor overheat and low bleed pressure.",
+            "isCorrect": true
+          },
+          {
+            "id": "ATA21_q15_opt2",
+            "text": "High cabin altitude and closed outflow valve.",
+            "isCorrect": false
+          },
+          {
+            "id": "ATA21_q15_opt3",
+            "text": "Recirculation fan failure and high mixer unit temperature.",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Theo logic bảo vệ nội tại, van điều khiển lưu lượng Pack (FCV) tự động đóng lại khi xảy ra quá nhiệt máy nén (compressor overheat) hoặc khi áp suất khí trích đầu vào thấp (low bleed pressure — tránh dòng ngược hoặc mất ổn định)."
+      },
+      {
+        "id": "ATA21_q16",
+        "question": "How does the bypass valve regulate the pack discharge temperature?",
+        "options": [
+          {
+            "id": "ATA21_q16_opt1",
+            "text": "By adding hot bleed air to the pack outlet under pack controller control.",
+            "isCorrect": true
+          },
+          {
+            "id": "ATA21_q16_opt2",
+            "text": "By increasing ram air flow through the primary heat exchanger.",
+            "isCorrect": false
+          },
+          {
+            "id": "ATA21_q16_opt3",
+            "text": "By venting excess cold air from the turbine outlet overboard.",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Van nhánh tắt (bypass valve) điều chỉnh nhiệt độ khí đầu ra của Pack dưới sự điều khiển của pack controller bằng cách dẫn pha thêm một lượng khí trích nóng đi tắt qua máy lạnh tua-bin trực tiếp vào đường đầu ra Pack."
+      },
+      {
+        "id": "ATA21_q17",
+        "question": "Why is a mixer unit flap installed in the air conditioning system?",
+        "options": [
+          {
+            "id": "ATA21_q17_opt1",
+            "text": "To ensure sufficient cockpit airflow when Pack 1 is not operating.",
+            "isCorrect": true
+          },
+          {
+            "id": "ATA21_q17_opt2",
+            "text": "To prevent cabin air from flowing back into the cargo compartment.",
+            "isCorrect": false
+          },
+          {
+            "id": "ATA21_q17_opt3",
+            "text": "To isolate Pack 2 from the aft cabin zones during single-pack operation.",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Cánh chặn bên trong buồng trộn (mixer unit flap) có tác dụng ngăn dòng khí chảy ngược và đảm bảo buồng lái vẫn nhận đủ lưu lượng khí điều hòa từ Pack 2 trong trường hợp Pack 1 ngừng hoạt động."
+      },
+      {
+        "id": "ATA21_q18",
+        "question": "The trim air pressure regulating valve regulates the pressure of the air supplied to the trim air valves to:",
+        "options": [
+          {
+            "id": "ATA21_q18_opt1",
+            "text": "4 PSI above cabin pressure.",
+            "isCorrect": true
+          },
+          {
+            "id": "ATA21_q18_opt2",
+            "text": "15 PSI above ambient pressure.",
+            "isCorrect": false
+          },
+          {
+            "id": "ATA21_q18_opt3",
+            "text": "42 PSI below engine bleed pressure.",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Van điều áp khí trim (trim air pressure regulating valve) duy trì áp suất đường khí nóng cấp cho các van trim air ở mức cao hơn áp suất cabin 4 PSI (4 PSI above cabin pressure) để đảm bảo pha trộn ổn định."
+      },
+      {
+        "id": "ATA21_q19",
+        "question": "Under which condition does the emergency ram air inlet flap open when the RAM AIR pushbutton is selected ON?",
+        "options": [
+          {
+            "id": "ATA21_q19_opt1",
+            "text": "When the DITCHING switch is not selected and both packs are lost.",
+            "isCorrect": true
+          },
+          {
+            "id": "ATA21_q19_opt2",
+            "text": "Whenever the aircraft climbs above 25,000 ft with one pack operating.",
+            "isCorrect": false
+          },
+          {
+            "id": "ATA21_q19_opt3",
+            "text": "Automatically when the crossbleed valve is selected OPEN on the ground.",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Khi tổ lái nhấn nút RAM AIR sang ON, cửa nạp khí động khẩn cấp (emergency ram air inlet flap) sẽ mở ra với điều kiện nút DITCHING không được chọn (để tránh nước tràn vào khi hạ cánh trên mặt nước) và cả hai Pack đều mất (phục vụ thông gió khẩn cấp hoặc xả khói)."
+      },
+      {
+        "id": "ATA21_q20",
+        "question": "For the enhanced system, what does the Air Conditioning System Controller (ACSC) do if the pack compressor outlet temperature exceeds 215°C?",
+        "options": [
+          {
+            "id": "ATA21_q20_opt1",
+            "text": "It starts to reduce flow by regulating the FCV.",
+            "isCorrect": true
+          },
+          {
+            "id": "ATA21_q20_opt2",
+            "text": "It immediately closes the bypass valve and opens the emergency ram air flap.",
+            "isCorrect": false
+          },
+          {
+            "id": "ATA21_q20_opt3",
+            "text": "It shuts down the affected pack permanently until reset on the ground.",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Trên hệ thống điều hòa nâng cao (Enhanced — dùng ACSC), nếu nhiệt độ đầu ra máy nén của Pack vượt quá 215°C, máy tính ACSC sẽ bắt đầu giảm lưu lượng khí vào bằng cách điều tiết đóng bớt van FCV để hạ nhiệt."
+      },
+      {
+        "id": "ATA21_q21",
+        "question": "For the enhanced system, what condition activates the backup mode of the FCV?",
+        "options": [
+          {
+            "id": "ATA21_q21_opt1",
+            "text": "When solenoid 2 is energized by the ACSC and pressure regulation is needed.",
+            "isCorrect": true
+          },
+          {
+            "id": "ATA21_q21_opt2",
+            "text": "When both pack controllers fail and the anti-ice valve is fully open.",
+            "isCorrect": false
+          },
+          {
+            "id": "ATA21_q21_opt3",
+            "text": "When the crossbleed valve closes during single-pack operation on the ground.",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Trên hệ thống điều hòa nâng cao (Enhanced), chế độ dự phòng (backup mode) của van FCV được kích hoạt khi ACSC cấp điện cho cuộn dây điện từ số 2 (solenoid 2) và hệ thống cần thực hiện điều áp dự phòng."
+      },
+      {
+        "id": "ATA21_q22",
+        "question": "How is the temperature of the mixer unit monitored and transmitted to the Air Conditioning System Controller (ACSC)?",
+        "options": [
+          {
+            "id": "ATA21_q22_opt1",
+            "text": "By two sensors with dual thermistors, each connected to different lanes of the ACSC.",
+            "isCorrect": true
+          },
+          {
+            "id": "ATA21_q22_opt2",
+            "text": "By a single pneumatic thermostat connected directly to the pack bypass valve.",
+            "isCorrect": false
+          },
+          {
+            "id": "ATA21_q22_opt3",
+            "text": "By three thermocouples mounted at the cabin recirculation fan outlets.",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Nhiệt độ bên trong buồng trộn (mixer unit) được giám sát và truyền về ACSC bằng 2 cảm biến có nhiệt điện trở kép (dual thermistors), trong đó mỗi nhiệt điện trở kết nối tới các kênh (lanes) khác nhau của ACSC để đảm bảo dự phòng."
+      },
+      {
+        "id": "ATA21_q23",
+        "question": "What is the function of the MAN part of CPC 1?",
+        "options": [
+          {
+            "id": "ATA21_q23_opt1",
+            "text": "To receive feedback signal from motor 3 of the outflow valve.",
+            "isCorrect": true
+          },
+          {
+            "id": "ATA21_q23_opt2",
+            "text": "To automatically modulate the trim air pressure regulating valve in flight.",
+            "isCorrect": false
+          },
+          {
+            "id": "ATA21_q23_opt3",
+            "text": "To supply backup electrical power to the Cargo Ventilation Controller (CVC).",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Phần thủ công (MAN part) tích hợp bên trong CPC 1 đóng vai trò nhận tín hiệu phản hồi vị trí từ mô-tơ số 3 của van xả áp (outflow valve) để hiển thị vị trí van lên trang ECAM CAB PRESS khi vận hành chế độ tay."
+      },
+      {
+        "id": "ATA21_q24",
+        "question": "Where is the smoke detector of the avionics equipment ventilation system installed?",
+        "options": [
+          {
+            "id": "ATA21_q24_opt1",
+            "text": "Upstream of the extract fan.",
+            "isCorrect": true
+          },
+          {
+            "id": "ATA21_q24_opt2",
+            "text": "Downstream of the skin heat exchanger.",
+            "isCorrect": false
+          },
+          {
+            "id": "ATA21_q24_opt3",
+            "text": "Inside the aft cargo compartment exhaust duct.",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Cảm biến phát hiện khói (smoke detector) của hệ thống thông gió thiết bị điện tử được lắp ở phía thượng nguồn của quạt hút (upstream of the extract fan) nhằm phát hiện kịp thời khói hút ra từ khoang thiết bị điện tử."
+      }
+    ]
+  },
+  {
+    "code": "ATA47",
+    "shortLabel": "ATA 47",
+    "label": "ATA 47: Inert Gas System",
+    "questions": [
+      {
+        "id": "ATA47_q1",
+        "question": "Which component is responsible for reducing ozone content in bleed air before it reaches the IGGS?",
+        "options": [
+          {
+            "id": "ATA47_q1_opt1",
+            "text": "Ozone converter.",
+            "isCorrect": true
+          },
+          {
+            "id": "ATA47_q1_opt2",
+            "text": "Dual Ultra Filter.",
+            "isCorrect": false
+          },
+          {
+            "id": "ATA47_q1_opt3",
+            "text": "Air Separation Module (ASM).",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Bộ chuyển đổi ôzôn (Ozone converter) lắp trên đường khí trích có nhiệm vụ phân hủy và làm giảm nồng độ khí ôzôn trong khí nén trước khi khí đi vào hệ thống tạo khí trơ IGGS (nhằm bảo vệ màng sợi rỗng của ASM khỏi bị lão hóa do ôzôn)."
+      },
+      {
+        "id": "ATA47_q2",
+        "question": "What is the function of the bypass valve in the CSAS (Conditioned Service Air System)?",
+        "options": [
+          {
+            "id": "ATA47_q2_opt1",
+            "text": "Add hot air downstream of the heat exchanger for temperature control.",
+            "isCorrect": true
+          },
+          {
+            "id": "ATA47_q2_opt2",
+            "text": "Divert excess nitrogen-enriched air directly into the center wing tank.",
+            "isCorrect": false
+          },
+          {
+            "id": "ATA47_q2_opt3",
+            "text": "Shut off engine bleed air supply when the aircraft is on the ground.",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Trong hệ thống khí dịch vụ điều hòa CSAS (Conditioned Service Air System), van nhánh tắt (bypass valve) pha thêm khí nóng vào phía sau bộ trao đổi nhiệt (heat exchanger) để điều chỉnh chính xác nhiệt độ khí cấp cho IGGS."
+      },
+      {
+        "id": "ATA47_q3",
+        "question": "What temperature does the Temperature Control Module (TCM) control the air supplied to the IGGS to?",
+        "options": [
+          {
+            "id": "ATA47_q3_opt1",
+            "text": "60°C.",
+            "isCorrect": true
+          },
+          {
+            "id": "ATA47_q3_opt2",
+            "text": "120°C.",
+            "isCorrect": false
+          },
+          {
+            "id": "ATA47_q3_opt3",
+            "text": "200°C.",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Mô-đun điều khiển nhiệt độ TCM (Temperature Control Module) điều tiết nhiệt độ luồng khí trích cấp vào hệ thống tạo khí trơ IGGS duy trì ổn định ở mức 60°C (mức nhiệt độ tối ưu cho hiệu suất tách khí của ASM)."
+      },
+      {
+        "id": "ATA47_q4",
+        "question": "Where is the CSAS system physically installed on the aircraft?",
+        "options": [
+          {
+            "id": "ATA47_q4_opt1",
+            "text": "Left side (LH side of the aircraft).",
+            "isCorrect": true
+          },
+          {
+            "id": "ATA47_q4_opt2",
+            "text": "Right side (RH side of the aircraft).",
+            "isCorrect": false
+          },
+          {
+            "id": "ATA47_q4_opt3",
+            "text": "Aft cargo compartment ceiling.",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Hệ thống khí dịch vụ điều hòa CSAS được lắp đặt vật lý ở phía bên trái thân máy bay (LH side of the aircraft — khu vực khoang điều hòa/bụng cánh trái)."
+      },
+      {
+        "id": "ATA47_q5",
+        "question": "Why must personnel avoid working in confined spaces when FTIS is supplying NEA?",
+        "options": [
+          {
+            "id": "ATA47_q5_opt1",
+            "text": "NEA has low oxygen content and can cause asphyxiation.",
+            "isCorrect": true
+          },
+          {
+            "id": "ATA47_q5_opt2",
+            "text": "NEA is highly pressurized and causes immediate thermal burns.",
+            "isCorrect": false
+          },
+          {
+            "id": "ATA47_q5_opt3",
+            "text": "NEA contains toxic ozone gas discharged from the ASM.",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Khí giàu nitơ NEA (Nitrogen Enriched Air) do FTIS cấp vào thùng nhiên liệu có hàm lượng ôxy rất thấp; do đó nhân viên kỹ thuật phải tránh làm việc trong không gian kín khi hệ thống đang cấp NEA vì nguy cơ ngạt thở (asphyxiation) rất cao."
+      },
+      {
+        "id": "ATA47_q6",
+        "question": "When does the Fuel Tank Inerting System (FTIS) operate?",
+        "options": [
+          {
+            "id": "ATA47_q6_opt1",
+            "text": "In flight when bleed air is supplied.",
+            "isCorrect": true
+          },
+          {
+            "id": "ATA47_q6_opt2",
+            "text": "Only on the ground during refueling operations.",
+            "isCorrect": false
+          },
+          {
+            "id": "ATA47_q6_opt3",
+            "text": "Continuously from engine start until engine shutdown, both on ground and in flight.",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Hệ thống làm trơ thùng nhiên liệu FTIS (Fuel Tank Inerting System) hoạt động tự động trong khi bay (in flight) bất cứ khi nào có nguồn khí trích động cơ (bleed air) được cung cấp."
+      },
+      {
+        "id": "ATA47_q7",
+        "question": "What is the purpose of the Dual Ultra Filter in the IGGS system?",
+        "options": [
+          {
+            "id": "ATA47_q7_opt1",
+            "text": "To clean bleed air before it enters the ASM (Air Separation Module).",
+            "isCorrect": true
+          },
+          {
+            "id": "ATA47_q7_opt2",
+            "text": "To separate oxygen from nitrogen molecules using hollow fiber membranes.",
+            "isCorrect": false
+          },
+          {
+            "id": "ATA47_q7_opt3",
+            "text": "To cool down the conditioned service air before entering the heat exchanger.",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Bộ lọc siêu mịn kép Dual Ultra Filter nằm trong IGGS dùng để lọc sạch bụi bẩn, hơi ẩm và tạp chất dầu khỏi luồng khí trích trước khi khí đi vào mô-đun tách khí ASM (Air Separation Module) để tránh làm tắc hoặc hỏng màng lọc sợi."
+      },
+      {
+        "id": "ATA47_q8",
+        "question": "The IGGS isolation valve closes if ASM pressure is less than:",
+        "options": [
+          {
+            "id": "ATA47_q8_opt1",
+            "text": "15 PSI.",
+            "isCorrect": true
+          },
+          {
+            "id": "ATA47_q8_opt2",
+            "text": "42 PSI.",
+            "isCorrect": false
+          },
+          {
+            "id": "ATA47_q8_opt3",
+            "text": "75 PSI.",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Van cô lập IGGS (IGGS isolation valve) tự động đóng lại nếu áp suất tại mô-đun tách khí ASM giảm xuống dưới 15 PSI (nhằm ngăn hơi nhiên liệu chảy ngược từ thùng nhiên liệu về hệ thống khí trơ)."
+      },
+      {
+        "id": "ATA47_q9",
+        "question": "What does the oxygen sensor downstream of the ASM monitor during IGGS operation?",
+        "options": [
+          {
+            "id": "ATA47_q9_opt1",
+            "text": "Oxygen concentration and pressure of NEA (Nitrogen Enriched Air).",
+            "isCorrect": true
+          },
+          {
+            "id": "ATA47_q9_opt2",
+            "text": "Temperature and flow rate of the Oxygen Enriched Air (OEA).",
+            "isCorrect": false
+          },
+          {
+            "id": "ATA47_q9_opt3",
+            "text": "Differential pressure across the Dual Ultra Filter.",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Cảm biến ôxy (oxygen sensor) lắp phía hạ lưu của ASM giám sát liên tục nồng độ ôxy và áp suất của dòng khí giàu nitơ NEA (Nitrogen Enriched Air) trước khi cấp vào thùng nhiên liệu trung tâm."
+      },
+      {
+        "id": "ATA47_q10",
+        "question": "What happens to the Oxygen Enriched Air (OEA) generated by the ASM?",
+        "options": [
+          {
+            "id": "ATA47_q10_opt1",
+            "text": "Discharged overboard to the atmosphere.",
+            "isCorrect": true
+          },
+          {
+            "id": "ATA47_q10_opt2",
+            "text": "Routed into the cabin air conditioning mixer unit.",
+            "isCorrect": false
+          },
+          {
+            "id": "ATA47_q10_opt3",
+            "text": "Stored in a pressurized bottle for emergency crew oxygen.",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Dòng khí giàu ôxy OEA (Oxygen Enriched Air) được tách ra như sản phẩm phụ từ mô-đun ASM sẽ được xả thẳng ra ngoài khí quyển (discharged overboard)."
+      },
+      {
+        "id": "ATA47_q11",
+        "question": "What is the main function of the Air Separation Module (ASM) in the IGGS?",
+        "options": [
+          {
+            "id": "ATA47_q11_opt1",
+            "text": "To separate oxygen and nitrogen (remove oxygen from bleed air).",
+            "isCorrect": true
+          },
+          {
+            "id": "ATA47_q11_opt2",
+            "text": "To compress ram air before mixing it with engine bleed air.",
+            "isCorrect": false
+          },
+          {
+            "id": "ATA47_q11_opt3",
+            "text": "To neutralize ozone and moisture from the fuel tank vent system.",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Chức năng chính của mô-đun tách khí ASM (Air Separation Module) trong IGGS là tách riêng ôxy và nitơ (loại bỏ phần lớn ôxy khỏi khí trích) để tạo ra khí giàu nitơ NEA giảm nguy cơ cháy nổ trong thùng nhiên liệu."
+      },
+      {
+        "id": "ATA47_q12",
+        "question": "Air Separation Module (ASM):",
+        "options": [
+          {
+            "id": "ATA47_q12_opt1",
+            "text": "Has thousands of very small diameter hollow fiber tubes to divide NEA and OEA streams.",
+            "isCorrect": true
+          },
+          {
+            "id": "ATA47_q12_opt2",
+            "text": "Uses a rotating centrifugal impeller to separate gases by molecular weight.",
+            "isCorrect": false
+          },
+          {
+            "id": "ATA47_q12_opt3",
+            "text": "Contains a chemical catalyst bed that burns off oxygen using fuel vapor.",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Bên trong mô-đun tách khí ASM chứa hàng nghìn ống màng sợi rỗng đường kính siêu nhỏ (hollow fiber tubes); các phân tử ôxy thẩm thấu nhanh qua thành sợi tạo thành dòng OEA xả ra ngoài, còn nitơ đi dọc lõi sợi thành dòng NEA."
+      }
+    ]
+  },
+  {
+    "code": "ATA38",
+    "shortLabel": "ATA 38",
+    "label": "ATA 38: Water / Waste",
+    "questions": [
+      {
+        "id": "ATA38_q1",
+        "question": "What is the capacity of the potable water tank on the A320 family?",
+        "options": [
+          {
+            "id": "ATA38_q1_opt1",
+            "text": "200 liters.",
+            "isCorrect": true
+          },
+          {
+            "id": "ATA38_q1_opt2",
+            "text": "100 liters.",
+            "isCorrect": false
+          },
+          {
+            "id": "ATA38_q1_opt3",
+            "text": "350 liters.",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Bình chứa nước sạch (potable water tank) tiêu chuẩn trên dòng máy bay Airbus A320 Family có dung tích 200 lít."
+      },
+      {
+        "id": "ATA38_q2",
+        "question": "Where is the potable water tank installed on the A320?",
+        "options": [
+          {
+            "id": "ATA38_q2_opt1",
+            "text": "Aft of the forward cargo compartment.",
+            "isCorrect": true
+          },
+          {
+            "id": "ATA38_q2_opt2",
+            "text": "Forward of the forward cargo compartment.",
+            "isCorrect": false
+          },
+          {
+            "id": "ATA38_q2_opt3",
+            "text": "Inside the unpressurized tail cone behind the aft pressure bulkhead.",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Trên máy bay A320, bình chứa nước sạch được lắp đặt ở phía sau khoang hàng trước (aft of the forward cargo compartment)."
+      },
+      {
+        "id": "ATA38_q3",
+        "question": "Where is the potable water tank installed on the A321?",
+        "options": [
+          {
+            "id": "ATA38_q3_opt1",
+            "text": "On the LH side, rear of the aft cargo compartment.",
+            "isCorrect": true
+          },
+          {
+            "id": "ATA38_q3_opt2",
+            "text": "On the RH side, forward of the forward cargo compartment.",
+            "isCorrect": false
+          },
+          {
+            "id": "ATA38_q3_opt3",
+            "text": "Directly beneath the forward galley floor in the avionics bay.",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Trên máy bay A321 (thân dài hơn và bố trí khoang hàng khác), bình chứa nước sạch được lắp ở phía bên trái (LH side), phía sau khoang hàng sau (rear of the aft cargo compartment)."
+      },
+      {
+        "id": "ATA38_q4",
+        "question": "How is the potable water system pressurized?",
+        "options": [
+          {
+            "id": "ATA38_q4_opt1",
+            "text": "By bleed air pressure or a ground pressure connection, with an optional air compressor depending on configuration.",
+            "isCorrect": true
+          },
+          {
+            "id": "ATA38_q4_opt2",
+            "text": "By an electric submersible water pump installed inside the potable water tank.",
+            "isCorrect": false
+          },
+          {
+            "id": "ATA38_q4_opt3",
+            "text": "By cabin differential pressure acting directly on a flexible tank bladder.",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Hệ thống nước sạch được tạo áp bằng khí trích từ hệ thống khí nén (bleed air) hoặc từ nguồn khí nén mặt đất qua đầu nối dịch vụ; tùy cấu hình tàu bay có thể lắp thêm máy nén khí phụ trợ (optional air compressor)."
+      },
+      {
+        "id": "ATA38_q5",
+        "question": "What is the function of the manual shut-off valve at each lavatory?",
+        "options": [
+          {
+            "id": "ATA38_q5_opt1",
+            "text": "To isolate the lavatory from the potable water distribution system, such as in the event of a local leak.",
+            "isCorrect": true
+          },
+          {
+            "id": "ATA38_q5_opt2",
+            "text": "To regulate the water heater temperature between 45°C and 51.7°C.",
+            "isCorrect": false
+          },
+          {
+            "id": "ATA38_q5_opt3",
+            "text": "To vent excess air pressure from the potable water tank during filling.",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Van khóa thủ công (manual shut-off valve) tại mỗi nhà vệ sinh cho phép tiếp viên hoặc kỹ thuật viên cô lập riêng nhà vệ sinh đó khỏi mạng phân phối nước sạch, ví dụ khi xảy ra rò rỉ cục bộ."
+      },
+      {
+        "id": "ATA38_q6",
+        "question": "Which action automatically displays the water and waste quantities on the Forward Attendant Panel (FAP)?",
+        "options": [
+          {
+            "id": "ATA38_q6_opt1",
+            "text": "Opening the service panel.",
+            "isCorrect": true
+          },
+          {
+            "id": "ATA38_q6_opt2",
+            "text": "Pressing the cabin chime inhibit pushbutton.",
+            "isCorrect": false
+          },
+          {
+            "id": "ATA38_q6_opt3",
+            "text": "Turning the manual shut-off valve to the SHUT position.",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Khi nhân viên mặt đất mở cửa bảng dịch vụ nước/chất thải (service panel), công tắc hành trình kích hoạt hệ thống tự động hiển thị lượng nước sạch và chất thải lên bảng tiếp viên phía trước FAP."
+      },
+      {
+        "id": "ATA38_q7",
+        "question": "How does the cabin crew display the water quantity on the Forward Attendant Panel (FAP)?",
+        "options": [
+          {
+            "id": "ATA38_q7_opt1",
+            "text": "Press the INDication ON (IND ON) pushbutton, or select Water/Waste on the Enhanced FAP.",
+            "isCorrect": true
+          },
+          {
+            "id": "ATA38_q7_opt2",
+            "text": "Pull and rotate the fill/drain control handle to the NORMAL position.",
+            "isCorrect": false
+          },
+          {
+            "id": "ATA38_q7_opt3",
+            "text": "Press the RESET pushbutton on the toilet service panel.",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Tiếp viên kiểm tra lượng nước sạch trên bảng FAP bằng cách nhấn nút IND ON (trên cấu hình Classic FAP) hoặc chọn trang Water/Waste (trên cấu hình Enhanced FAP)."
+      },
+      {
+        "id": "ATA38_q8",
+        "question": "Under which condition does the overflow valve on the A320 automatically open?",
+        "options": [
+          {
+            "id": "ATA38_q8_opt1",
+            "text": "When the fill/drain control handle is set to the FILL or DRAIN position.",
+            "isCorrect": true
+          },
+          {
+            "id": "ATA38_q8_opt2",
+            "text": "Whenever the potable water tank pressure drops below 15 psi in flight.",
+            "isCorrect": false
+          },
+          {
+            "id": "ATA38_q8_opt3",
+            "text": "Automatically when the potable water tank quantity reaches 50%.",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Trên A320, van tràn (overflow valve) liên động cơ khí với tay gạt nạp/xả; van sẽ tự động mở khi tay gạt điều khiển nạp/xả (fill/drain control handle) được đặt ở vị trí FILL hoặc DRAIN để xả khí và báo đầy khi nạp."
+      },
+      {
+        "id": "ATA38_q9",
+        "question": "What is the maximum permitted pressure when filling the potable water system?",
+        "options": [
+          {
+            "id": "ATA38_q9_opt1",
+            "text": "50 psi.",
+            "isCorrect": true
+          },
+          {
+            "id": "ATA38_q9_opt2",
+            "text": "15 psi.",
+            "isCorrect": false
+          },
+          {
+            "id": "ATA38_q9_opt3",
+            "text": "85 psi.",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Áp suất nạp nước tối đa cho phép khi phục vụ hệ thống nước sạch là 50 psi nhằm tránh gây quá áp làm hư hỏng bình chứa và đường ống."
+      },
+      {
+        "id": "ATA38_q10",
+        "question": "Why are the drain masts electrically heated?",
+        "options": [
+          {
+            "id": "ATA38_q10_opt1",
+            "text": "To prevent ice formation during flight at high altitude or in cold weather conditions.",
+            "isCorrect": true
+          },
+          {
+            "id": "ATA38_q10_opt2",
+            "text": "To evaporate waste water before it exits the aircraft skin.",
+            "isCorrect": false
+          },
+          {
+            "id": "ATA38_q10_opt3",
+            "text": "To maintain cabin air pressurization when the drain valves are open.",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Các ống xả nước thải ra ngoài thân máy bay (drain masts) được sấy bằng điện nhằm ngăn nước thải đóng băng gây tắc ống khi bay ở độ cao lớn hoặc trong điều kiện thời tiết lạnh."
+      },
+      {
+        "id": "ATA38_q11",
+        "question": "Why does each waste water drain valve remain closed until a certain amount of water is collected?",
+        "options": [
+          {
+            "id": "ATA38_q11_opt1",
+            "text": "To prevent a permanent loss of cabin air pressurization through the drain lines.",
+            "isCorrect": true
+          },
+          {
+            "id": "ATA38_q11_opt2",
+            "text": "To allow the water heater to warm the waste water before overboard discharge.",
+            "isCorrect": false
+          },
+          {
+            "id": "ATA38_q11_opt3",
+            "text": "To prevent potable water from flowing back into the lavatory wash basin.",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Mỗi van xả nước thải (waste water drain valve) từ bồn rửa/bếp luôn giữ trạng thái đóng cho đến khi tích tụ đủ một lượng nước nhất định rồi mới mở xả, giúp ngăn mất áp suất không khí cabin liên tục qua đường ống xả."
+      },
+      {
+        "id": "ATA38_q12",
+        "question": "Under which condition does the vacuum generator operate?",
+        "options": [
+          {
+            "id": "ATA38_q12_opt1",
+            "text": "When a flush is requested and differential pressure is insufficient to move waste into the holding tank.",
+            "isCorrect": true
+          },
+          {
+            "id": "ATA38_q12_opt2",
+            "text": "Continuously throughout the entire flight regardless of aircraft altitude.",
+            "isCorrect": false
+          },
+          {
+            "id": "ATA38_q12_opt3",
+            "text": "Only at high cruise altitude above 25,000 ft when the waste holding tank is full.",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Máy tạo chân không (vacuum generator) chỉ hoạt động khi có lệnh xả bồn cầu và độ chênh áp giữa cabin với bên ngoài không đủ (thường dưới khoảng 16.000 ft) để hút chất thải vào bình chứa."
+      },
+      {
+        "id": "ATA38_q13",
+        "question": "Which action stops or inhibits the flushing operation of the toilet system?",
+        "options": [
+          {
+            "id": "ATA38_q13_opt1",
+            "text": "Opening the waste servicing panel.",
+            "isCorrect": true
+          },
+          {
+            "id": "ATA38_q13_opt2",
+            "text": "Pressing the IND ON pushbutton on the Forward Attendant Panel (FAP).",
+            "isCorrect": false
+          },
+          {
+            "id": "ATA38_q13_opt3",
+            "text": "Closing the manual shut-off valve at a single galley.",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Việc mở cửa bảng dịch vụ xả chất thải (waste servicing panel) trên mặt đất sẽ ngắt mạch và vô hiệu hóa (inhibit) chức năng xả của toàn bộ bồn cầu để đảm bảo an toàn cho nhân viên phục vụ mặt đất."
+      },
+      {
+        "id": "ATA38_q14",
+        "question": "On the Enhanced system, which component provides data to determine whether the vacuum generator needs to operate during climb or descent?",
+        "options": [
+          {
+            "id": "ATA38_q14_opt1",
+            "text": "The Cabin Pressure Controller (CPC) via the SDAC, with CIDS performing the control logic.",
+            "isCorrect": true
+          },
+          {
+            "id": "ATA38_q14_opt2",
+            "text": "The Water Pressurization Supply Unit (WPSU) via the potable water quantity transmitter.",
+            "isCorrect": false
+          },
+          {
+            "id": "ATA38_q14_opt3",
+            "text": "The Drain Mast Heater (DMH) controller via the forward drain panel.",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Trên hệ thống chất thải nâng cao (Enhanced), bộ điều khiển áp suất cabin CPC gửi dữ liệu độ cao/chênh áp qua khối thu thập dữ liệu SDAC về hệ thống CIDS để CIDS xử lý logic quyết định có chạy máy tạo chân không khi lấy độ cao hay giảm độ cao hay không."
+      },
+      {
+        "id": "ATA38_q15",
+        "question": "Which function controls and monitors the Enhanced waste system?",
+        "options": [
+          {
+            "id": "ATA38_q15_opt1",
+            "text": "The Vacuum System Controller (VSC) function integrated inside the CIDS Directors.",
+            "isCorrect": true
+          },
+          {
+            "id": "ATA38_q15_opt2",
+            "text": "The Air Conditioning System Controller (ACSC) connected to the outflow valve.",
+            "isCorrect": false
+          },
+          {
+            "id": "ATA38_q15_opt3",
+            "text": "The Slat Flap Control Computer (SFCC) via the LGCIU.",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Trên hệ thống chất thải nâng cao (Enhanced), toàn bộ việc điều khiển và giám sát do chức năng bộ điều khiển hệ thống chân không VSC (Vacuum System Controller) tích hợp bên trong các máy tính CIDS Directors đảm nhiệm."
+      }
+    ]
+  }
+];
+
+    const LABELS = ["A", "B", "C"];
+
+    // Vivid Neon color themes per ATA chapter
+    const NEON_THEMES = [
+      { bg: "rgba(0, 240, 255, 0.12)",   border: "rgba(0, 240, 255, 0.48)",   text: "#00F0FF", dot: "#00F0FF", lightBg: "#E6F7FB", lightBorder: "#9ADAF0", lightText: "#006B8F" },
+      { bg: "rgba(255, 159, 67, 0.13)",  border: "rgba(255, 159, 67, 0.50)",  text: "#FFB15E", dot: "#FF9F43", lightBg: "#FEF0E2", lightBorder: "#F0C194", lightText: "#9E4D08" },
+      { bg: "rgba(192, 132, 252, 0.13)", border: "rgba(192, 132, 252, 0.50)", text: "#D0A2FF", dot: "#C084FC", lightBg: "#F3EBFC", lightBorder: "#CFAEEB", lightText: "#6833A3" },
+      { bg: "rgba(52, 211, 153, 0.13)",  border: "rgba(52, 211, 153, 0.50)",  text: "#34D399", dot: "#34D399", lightBg: "#E6F8F0", lightBorder: "#97DEC0", lightText: "#136F4B" },
+      { bg: "rgba(244, 114, 182, 0.13)", border: "rgba(244, 114, 182, 0.50)", text: "#F988C2", dot: "#F472B6", lightBg: "#FCEBF4", lightBorder: "#EBB0CF", lightText: "#9C2464" }
+    ];
+
+    const state = {
+      mode: "test",             // "test" | "study"
+      selectedAta: "all",       // "all" | ATA code
+      searchQuery: "",
+      shuffleQuestions: false,
+      shuffleOptions: false,
+      submitted: false,
+      sessionQuestions: [],
+      userAnswers: {},          // { [questionId]: selectedOptionId }
+      theme: "light"
+    };
+
+    // DOM Elements
+    const elQuestionsContainer = document.getElementById("questionsContainer");
+    const elNavGrid = document.getElementById("navGrid");
+    const elAtaFilterList = document.getElementById("ataFilterList");
+
+    const elBtnModeTest = document.getElementById("btnModeTest");
+    const elBtnModeStudy = document.getElementById("btnModeStudy");
+    const elBtnToggleTheme = document.getElementById("btnToggleTheme");
+    const elHeaderScopePill = document.getElementById("headerScopePill");
+    const elQuizSubtitle = document.getElementById("quizSubtitle");
+
+    const elSearchInput = document.getElementById("searchInput");
+    const elBtnClearSearch = document.getElementById("btnClearSearch");
+
+    const elToggleShuffleQuestions = document.getElementById("toggleShuffleQuestions");
+    const elToggleShuffleOptions = document.getElementById("toggleShuffleOptions");
+    const elBtnSubmitBottom = document.getElementById("btnSubmitBottom");
+    const elBottomSubmitWrap = document.getElementById("bottomSubmitWrap");
+    const elBtnReset = document.getElementById("btnReset");
+
+    const elResultBanner = document.getElementById("resultBanner");
+    const elResultBannerTitle = document.getElementById("resultBannerTitle");
+    const elResultPassBadge = document.getElementById("resultPassBadge");
+    const elResultScoreHighlight = document.getElementById("resultScoreHighlight");
+    const elResCorrect = document.getElementById("resCorrect");
+    const elResWrong = document.getElementById("resWrong");
+    const elResUnanswered = document.getElementById("resUnanswered");
+    const elResPercent = document.getElementById("resPercent");
+
+    const elBtnScrollTop = document.getElementById("btnScrollTop");
+
+    function getAtaTheme(ataCode) {
+      const idx = ATA_DATABASE.findIndex((a) => a.code === ataCode);
+      const t = NEON_THEMES[idx >= 0 ? idx % NEON_THEMES.length : 0];
+      if (state.theme === "light") {
+        return { bg: t.lightBg, border: t.lightBorder, text: t.lightText, dot: t.dot };
+      }
+      return t;
+    }
+
+    function getAtaByCode(code) {
+      return ATA_DATABASE.find((a) => a.code === code) || null;
+    }
+
+    function getTotalDatabaseQuestions() {
+      return ATA_DATABASE.reduce((sum, a) => sum + a.questions.length, 0);
+    }
+
+    function getActiveScopeText() {
+      if (state.selectedAta === "all") {
+        return `Tất cả ATA (${ATA_DATABASE.length} chương)`;
+      }
+      const item = getAtaByCode(state.selectedAta);
+      return item ? item.label : state.selectedAta;
+    }
+
+    // Fisher-Yates Shuffle
+    function shuffleArray(array) {
+      const copy = array.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const temp = copy[i];
+        copy[i] = copy[j];
+        copy[j] = temp;
+      }
+      return copy;
+    }
+
+    function buildSession() {
+      const collected = [];
+      const query = state.searchQuery.trim().toLowerCase();
+
+      ATA_DATABASE.forEach((ata) => {
+        if (state.selectedAta !== "all" && ata.code !== state.selectedAta) {
+          return;
+        }
+        ata.questions.forEach((q) => {
+          if (query) {
+            const haystack = (
+              q.question + " " +
+              q.explanation + " " +
+              ata.label + " " +
+              q.options.map((o) => o.text).join(" ")
+            ).toLowerCase();
+            if (!haystack.includes(query)) return;
+          }
+          collected.push({
+            id: q.id,
+            ataCode: ata.code,
+            ataShortLabel: ata.shortLabel,
+            ataLabel: ata.label,
+            question: q.question,
+            explanation: q.explanation,
+            options: q.options
+          });
+        });
+      });
+
+      const orderedQuestions = state.shuffleQuestions ? shuffleArray(collected) : collected.slice();
+
+      state.sessionQuestions = orderedQuestions.map((q) => ({
+        id: q.id,
+        ataCode: q.ataCode,
+        ataShortLabel: q.ataShortLabel,
+        ataLabel: q.ataLabel,
+        question: q.question,
+        explanation: q.explanation,
+        options: state.shuffleOptions ? shuffleArray(q.options) : q.options.slice()
+      }));
+    }
+
+    let metricCountUpRaf = null;
+
+    function prefersReducedMotion() {
+      return Boolean(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    }
+
+    function startNewAttempt() {
+      state.submitted = false;
+      state.userAnswers = {};
+      buildSession();
+      renderAll(true);
+    }
+
+    function renderAtaFilterList() {
+      elAtaFilterList.innerHTML = "";
+      const frag = document.createDocumentFragment();
+
+      // "Tất cả ATA"
+      const allDotShadow = state.theme === "neon" ? "box-shadow:0 0 8px rgba(0,240,255,0.6);" : "";
+      const allBtn = document.createElement("button");
+      allBtn.type = "button";
+      allBtn.className = "ata-option-btn" + (state.selectedAta === "all" ? " active" : "");
+      allBtn.innerHTML =
+        `<span class="ata-option-left"><span class="ata-dot" style="background:linear-gradient(135deg,#00F0FF,#B86BFF);${allDotShadow}"></span><span class="ata-option-label">Tất cả ATA (${ATA_DATABASE.length} chương)</span></span>` +
+        `<span class="ata-count-badge">${getTotalDatabaseQuestions()}</span>`;
+      allBtn.addEventListener("click", () => {
+        if (state.selectedAta === "all") return;
+        state.selectedAta = "all";
+        startNewAttempt();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+      frag.appendChild(allBtn);
+
+      // Individual ATAs
+      ATA_DATABASE.forEach((ata) => {
+        const theme = getAtaTheme(ata.code);
+        const isActive = state.selectedAta === ata.code;
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "ata-option-btn" + (isActive ? " active" : "");
+        btn.title = ata.label;
+
+        const left = document.createElement("span");
+        left.className = "ata-option-left";
+
+        const dot = document.createElement("span");
+        dot.className = "ata-dot";
+        dot.style.backgroundColor = theme.dot;
+        dot.style.boxShadow = state.theme === "neon" ? `0 0 8px ${theme.dot}` : "none";
+
+        const textSpan = document.createElement("span");
+        textSpan.className = "ata-option-label";
+        textSpan.textContent = ata.label;
+
+        left.appendChild(dot);
+        left.appendChild(textSpan);
+
+        const countBadge = document.createElement("span");
+        countBadge.className = "ata-count-badge";
+        countBadge.textContent = String(ata.questions.length);
+
+        btn.appendChild(left);
+        btn.appendChild(countBadge);
+        btn.addEventListener("click", () => {
+          if (state.selectedAta === ata.code) return;
+          state.selectedAta = ata.code;
+          startNewAttempt();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+        frag.appendChild(btn);
+      });
+
+      elAtaFilterList.appendChild(frag);
+    }
+
+    // Evaluate strictly via option.id and option.isCorrect
+    function getQuestionEvaluation(sessionQ) {
+      const selectedId = state.userAnswers[sessionQ.id] || null;
+      const correctOptionIndex = sessionQ.options.findIndex((o) => o.isCorrect === true);
+      const correctOption = sessionQ.options[correctOptionIndex];
+      const correctLabel = LABELS[correctOptionIndex] || "?";
+
+      if (!selectedId) {
+        return {
+          status: "unanswered",
+          selectedId: null,
+          isCorrect: false,
+          correctOption,
+          correctLabel
+        };
+      }
+
+      const selectedOption = sessionQ.options.find((o) => o.id === selectedId);
+      const isCorrect = Boolean(selectedOption && selectedOption.isCorrect === true);
+      return {
+        status: isCorrect ? "correct" : "wrong",
+        selectedId,
+        isCorrect,
+        correctOption,
+        correctLabel
+      };
+    }
+
+    function renderAll(animateCards = false) {
+      renderAtaFilterList();
+      updateModeAndScopeUI();
+      renderQuestionsDOM(animateCards);
+      renderNavigatorDOM();
+      updateAllCardsVisuals();
+      updateResultBanner();
+    }
+
+    function updateModeAndScopeUI() {
+      const isTest = state.mode === "test";
+      const hasQuestions = state.sessionQuestions.length > 0;
+
+      elBtnModeTest.classList.toggle("active", isTest);
+      elBtnModeTest.classList.remove("study-active");
+      elBtnModeTest.setAttribute("aria-selected", String(isTest));
+
+      elBtnModeStudy.classList.toggle("study-active", !isTest);
+      elBtnModeStudy.classList.remove("active");
+      elBtnModeStudy.setAttribute("aria-selected", String(!isTest));
+
+      const scopeText = getActiveScopeText();
+      const totalCount = state.sessionQuestions.length;
+      elHeaderScopePill.textContent = `Phạm vi: ${scopeText}`;
+
+      if (state.searchQuery.trim()) {
+        elQuizSubtitle.textContent = `Kết quả lọc "${state.searchQuery.trim()}": ${totalCount} câu hỏi trong ${scopeText}`;
+      } else {
+        elQuizSubtitle.textContent = `Đang hiển thị: ${scopeText} • ${totalCount} câu hỏi`;
+      }
+
+      elBottomSubmitWrap.classList.toggle("hidden", !isTest || !hasQuestions);
+      elBtnSubmitBottom.disabled = state.submitted;
+      elBtnSubmitBottom.textContent = state.submitted ? "Đã nộp bài" : "Nộp bài";
+    }
+
+    function renderQuestionsDOM(animateEnter = false) {
+      elQuestionsContainer.innerHTML = "";
+
+      if (state.sessionQuestions.length === 0) {
+        const empty = document.createElement("div");
+        empty.className = "empty-search-card";
+        empty.innerHTML = `<strong>Không tìm thấy câu hỏi phù hợp</strong><p style="margin-top:6px;font-size:13.8px;">Thử xóa từ khóa tìm kiếm hoặc chuyển sang "Tất cả ATA".</p>`;
+        elQuestionsContainer.appendChild(empty);
+        return;
+      }
+
+      const shouldAnimate = animateEnter && !prefersReducedMotion();
+      const frag = document.createDocumentFragment();
+
+      state.sessionQuestions.forEach((sessionQ, displayIndex) => {
+        const displayNum = displayIndex + 1;
+        const theme = getAtaTheme(sessionQ.ataCode);
+
+        const card = document.createElement("article");
+        card.className = "question-card";
+        card.id = `question-card-${displayNum}`;
+        card.dataset.qid = sessionQ.id;
+
+        if (shouldAnimate && displayIndex < 12) {
+          card.classList.add("card-enter");
+          card.style.setProperty("--enter-delay", `${displayIndex * 32}ms`);
+          card.addEventListener("animationend", () => {
+            card.classList.remove("card-enter");
+            card.style.removeProperty("--enter-delay");
+          }, { once: true });
+        }
+
+        const metaRow = document.createElement("div");
+        metaRow.className = "question-meta-row";
+
+        const numBadge = document.createElement("span");
+        numBadge.className = "question-number";
+        numBadge.textContent = `Câu ${displayNum}`;
+
+        const ataBadge = document.createElement("span");
+        ataBadge.className = "ata-tag";
+        ataBadge.style.backgroundColor = theme.bg;
+        ataBadge.style.borderColor = theme.border;
+        ataBadge.style.color = theme.text;
+        ataBadge.textContent = sessionQ.ataLabel;
+
+        metaRow.appendChild(numBadge);
+        metaRow.appendChild(ataBadge);
+        card.appendChild(metaRow);
+
+        const qText = document.createElement("div");
+        qText.className = "question-text";
+        qText.textContent = sessionQ.question;
+        card.appendChild(qText);
+
+        const optionsList = document.createElement("div");
+        optionsList.className = "options-list";
+
+        sessionQ.options.forEach((opt, optIdx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "option-item";
+          btn.dataset.qid = sessionQ.id;
+          btn.dataset.optId = opt.id;
+
+          const badge = document.createElement("span");
+          badge.className = "option-badge";
+          badge.textContent = LABELS[optIdx] || String(optIdx + 1);
+
+          const content = document.createElement("span");
+          content.className = "option-content";
+          content.textContent = opt.text;
+
+          const statusTag = document.createElement("span");
+          statusTag.className = "option-status-tag";
+
+          btn.appendChild(badge);
+          btn.appendChild(content);
+          btn.appendChild(statusTag);
+
+          btn.addEventListener("click", () => handleSelectOption(sessionQ.id, opt.id, displayIndex));
+          optionsList.appendChild(btn);
+        });
+
+        card.appendChild(optionsList);
+
+        const expBox = document.createElement("div");
+        expBox.className = "explanation-box";
+        expBox.id = `explanation-${sessionQ.id}`;
+        card.appendChild(expBox);
+
+        frag.appendChild(card);
+      });
+
+      elQuestionsContainer.appendChild(frag);
+    }
+
+    function renderNavigatorDOM() {
+      elNavGrid.innerHTML = "";
+      const frag = document.createDocumentFragment();
+
+      state.sessionQuestions.forEach((sessionQ, displayIndex) => {
+        const displayNum = displayIndex + 1;
+        const cell = document.createElement("button");
+        cell.type = "button";
+        cell.className = "nav-cell";
+        cell.id = `nav-cell-${sessionQ.id}`;
+        cell.textContent = String(displayNum);
+        cell.title = `Chuyển đến Câu ${displayNum} (${sessionQ.ataShortLabel})`;
+        cell.addEventListener("click", () => scrollToQuestion(displayNum));
+        frag.appendChild(cell);
+      });
+
+      elNavGrid.appendChild(frag);
+    }
+
+    function scrollToQuestion(displayNum) {
+      const target = document.getElementById(`question-card-${displayNum}`);
+      if (!target) return;
+      target.scrollIntoView({ behavior: "smooth", block: "center" });
+      target.classList.remove("flash-highlight");
+      void target.offsetWidth;
+      target.classList.add("flash-highlight");
+      setTimeout(() => {
+        target.classList.remove("flash-highlight");
+      }, 1100);
+    }
+
+    function handleSelectOption(questionId, optionId, displayIndex) {
+      if (state.mode === "test" && state.submitted) {
+        return;
+      }
+      state.userAnswers[questionId] = optionId;
+      updateSingleQuestionVisual(state.sessionQuestions[displayIndex]);
+    }
+
+    function updateAllCardsVisuals() {
+      state.sessionQuestions.forEach((sessionQ) => {
+        updateSingleQuestionVisual(sessionQ);
+      });
+    }
+
+    function updateSingleQuestionVisual(sessionQ) {
+      const card = elQuestionsContainer.querySelector(`.question-card[data-qid="${CSS.escape(sessionQ.id)}"]`);
+      if (!card) return;
+
+      const evalResult = getQuestionEvaluation(sessionQ);
+      const isTest = state.mode === "test";
+      const showFeedback = (isTest && state.submitted) || (!isTest && evalResult.selectedId !== null);
+      const isLocked = isTest && state.submitted;
+
+      const optionButtons = card.querySelectorAll(".option-item");
+      optionButtons.forEach((btn) => {
+        const optId = btn.dataset.optId;
+        const optObj = sessionQ.options.find((o) => o.id === optId);
+        const statusTag = btn.querySelector(".option-status-tag");
+
+        btn.classList.remove("selected-ungraded", "is-correct", "is-wrong", "locked");
+        if (isLocked) btn.classList.add("locked");
+        statusTag.textContent = "";
+
+        if (!showFeedback) {
+          if (evalResult.selectedId === optId) {
+            btn.classList.add("selected-ungraded");
+          }
+        } else {
+          if (optObj && optObj.isCorrect) {
+            btn.classList.add("is-correct");
+            statusTag.textContent = "Đáp án đúng";
+          } else if (evalResult.selectedId === optId && !optObj.isCorrect) {
+            btn.classList.add("is-wrong");
+            statusTag.textContent = "Bạn chọn sai";
+          }
+        }
+      });
+
+      const expBox = document.getElementById(`explanation-${sessionQ.id}`);
+      if (expBox) {
+        expBox.classList.remove("visible", "status-wrong", "status-unanswered");
+        if (showFeedback) {
+          expBox.classList.add("visible");
+          if (evalResult.status === "wrong") {
+            expBox.classList.add("status-wrong");
+          } else if (evalResult.status === "unanswered") {
+            expBox.classList.add("status-unanswered");
+          }
+
+          expBox.innerHTML = "";
+          const ansLine = document.createElement("div");
+          ansLine.className = "explanation-answer-line";
+          ansLine.textContent = `Đáp án đúng: ${evalResult.correctLabel}. ${evalResult.correctOption.text}`;
+
+          const expText = document.createElement("div");
+          expText.className = "explanation-text";
+          const strongLabel = document.createElement("strong");
+          strongLabel.textContent = "Giải thích: ";
+          expText.appendChild(strongLabel);
+          expText.appendChild(document.createTextNode(sessionQ.explanation));
+
+          expBox.appendChild(ansLine);
+          expBox.appendChild(expText);
+        }
+      }
+
+      const navCell = document.getElementById(`nav-cell-${sessionQ.id}`);
+      if (navCell) {
+        navCell.classList.remove("state-answered", "state-correct", "state-wrong");
+        if (!showFeedback) {
+          if (evalResult.selectedId !== null) {
+            navCell.classList.add("state-answered");
+          }
+        } else {
+          if (evalResult.status === "correct") {
+            navCell.classList.add("state-correct");
+          } else if (evalResult.status === "wrong") {
+            navCell.classList.add("state-wrong");
+          }
+        }
+      }
+    }
+
+    function animateResultMetrics(correct, wrong, unanswered, percentNum) {
+      if (metricCountUpRaf !== null) {
+        cancelAnimationFrame(metricCountUpRaf);
+        metricCountUpRaf = null;
+      }
+
+      const finalPercentStr = `${percentNum.toFixed(1)}%`;
+
+      if (prefersReducedMotion()) {
+        elResCorrect.textContent = String(correct);
+        elResWrong.textContent = String(wrong);
+        elResUnanswered.textContent = String(unanswered);
+        elResPercent.textContent = finalPercentStr;
+        return;
+      }
+
+      const duration = 600;
+      const startTime = performance.now();
+
+      function tick(now) {
+        const elapsed = now - startTime;
+        const t = Math.min(elapsed / duration, 1);
+        const eased = 1 - Math.pow(1 - t, 3);
+
+        elResCorrect.textContent = String(Math.round(correct * eased));
+        elResWrong.textContent = String(Math.round(wrong * eased));
+        elResUnanswered.textContent = String(Math.round(unanswered * eased));
+        elResPercent.textContent = `${(percentNum * eased).toFixed(1)}%`;
+
+        if (t < 1) {
+          metricCountUpRaf = requestAnimationFrame(tick);
+        } else {
+          elResCorrect.textContent = String(correct);
+          elResWrong.textContent = String(wrong);
+          elResUnanswered.textContent = String(unanswered);
+          elResPercent.textContent = finalPercentStr;
+          metricCountUpRaf = null;
+        }
+      }
+
+      elResCorrect.textContent = "0";
+      elResWrong.textContent = "0";
+      elResUnanswered.textContent = "0";
+      elResPercent.textContent = "0.0%";
+      metricCountUpRaf = requestAnimationFrame(tick);
+    }
+
+    function updateResultBanner(animateMetrics = false) {
+      const showBanner = state.mode === "test" && state.submitted && state.sessionQuestions.length > 0;
+      elResultBanner.classList.toggle("visible", showBanner);
+      if (!showBanner) {
+        if (metricCountUpRaf !== null) {
+          cancelAnimationFrame(metricCountUpRaf);
+          metricCountUpRaf = null;
+        }
+        return;
+      }
+
+      const total = state.sessionQuestions.length;
+      let correct = 0;
+      let wrong = 0;
+      let unanswered = 0;
+
+      state.sessionQuestions.forEach((sessionQ) => {
+        const evalResult = getQuestionEvaluation(sessionQ);
+        if (evalResult.status === "correct") correct++;
+        else if (evalResult.status === "wrong") wrong++;
+        else unanswered++;
+      });
+
+      const percentNum = total > 0 ? (correct / total) * 100 : 0;
+      const percentStr = `${percentNum.toFixed(1)}%`;
+      const score10 = total > 0 ? ((correct / total) * 10).toFixed(2) : "0.00";
+      const passed = percentNum >= 80;
+
+      elResultBannerTitle.textContent = `Kết quả bài làm (${getActiveScopeText()})`;
+      elResultPassBadge.textContent = passed ? "PASS ≥ 80%" : "FAIL < 80%";
+      elResultPassBadge.className = "pass-badge " + (passed ? "is-pass" : "is-fail");
+
+      elResultScoreHighlight.textContent = `${correct}/${total} câu (${score10}/10 điểm)`;
+      if (animateMetrics) {
+        animateResultMetrics(correct, wrong, unanswered, percentNum);
+      } else {
+        if (metricCountUpRaf !== null) {
+          cancelAnimationFrame(metricCountUpRaf);
+          metricCountUpRaf = null;
+        }
+        elResCorrect.textContent = String(correct);
+        elResWrong.textContent = String(wrong);
+        elResUnanswered.textContent = String(unanswered);
+        elResPercent.textContent = percentStr;
+      }
+
+    }
+
+    function handleSubmitTest() {
+      if (state.mode !== "test" || state.submitted || state.sessionQuestions.length === 0) return;
+      state.submitted = true;
+      updateModeAndScopeUI();
+      updateAllCardsVisuals();
+      updateResultBanner(true);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+
+      // Trigger Neon Confetti on PASS (>= 80%)
+      const total = state.sessionQuestions.length;
+      let correct = 0;
+      state.sessionQuestions.forEach((q) => {
+        if (getQuestionEvaluation(q).status === "correct") correct++;
+      });
+      if (total > 0 && (correct / total) >= 0.80) {
+        launchNeonConfetti();
+      }
+    }
+
+    // Lightweight Neon Confetti Burst (Zero External Dependencies)
+    function launchNeonConfetti() {
+      if (prefersReducedMotion()) return;
+      const canvas = document.getElementById("confettiCanvas");
+      const ctx = canvas.getContext("2d");
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const colors = ["#00F0FF", "#B86BFF", "#00F5A0", "#FFD166", "#F472B6"];
+      const particles = Array.from({ length: 110 }, () => ({
+        x: Math.random() * canvas.width,
+        y: -20 - Math.random() * 140,
+        w: 6 + Math.random() * 6,
+        h: 4 + Math.random() * 8,
+        vx: (Math.random() - 0.5) * 4.5,
+        vy: 3.2 + Math.random() * 4.5,
+        rot: Math.random() * Math.PI * 2,
+        vrot: (Math.random() - 0.5) * 0.22,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        alpha: 1
+      }));
+
+      let frame = 0;
+      function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        let alive = false;
+        particles.forEach((p) => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.06;
+          p.rot += p.vrot;
+          if (frame > 95) p.alpha = Math.max(0, p.alpha - 0.02);
+          if (p.alpha > 0 && p.y < canvas.height + 40) {
+            alive = true;
+            ctx.save();
+            ctx.globalAlpha = p.alpha;
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.rot);
+            ctx.fillStyle = p.color;
+            ctx.shadowBlur = 10;
+            ctx.shadowColor = p.color;
+            ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+            ctx.restore();
+          }
+        });
+        frame++;
+        if (alive && frame < 180) {
+          requestAnimationFrame(animate);
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+      }
+      requestAnimationFrame(animate);
+    }
+
+    // Event Listeners
+    elBtnModeTest.addEventListener("click", () => {
+      if (state.mode === "test") return;
+      state.mode = "test";
+      startNewAttempt();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    elBtnModeStudy.addEventListener("click", () => {
+      if (state.mode === "study") return;
+      state.mode = "study";
+      startNewAttempt();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    elBtnToggleTheme.addEventListener("click", () => {
+      state.theme = state.theme === "neon" ? "light" : "neon";
+      document.documentElement.setAttribute("data-theme", state.theme);
+      elBtnToggleTheme.textContent = state.theme === "neon" ? "☀️ Sáng" : "⚡ Neon";
+      renderAtaFilterList();
+      renderQuestionsDOM();
+      updateAllCardsVisuals();
+    });
+
+    elToggleShuffleQuestions.addEventListener("change", (e) => {
+      state.shuffleQuestions = e.target.checked;
+      startNewAttempt();
+    });
+
+    elToggleShuffleOptions.addEventListener("change", (e) => {
+      state.shuffleOptions = e.target.checked;
+      startNewAttempt();
+    });
+
+    elSearchInput.addEventListener("input", (e) => {
+      state.searchQuery = e.target.value;
+      elBtnClearSearch.classList.toggle("visible", state.searchQuery.length > 0);
+      buildSession();
+      updateModeAndScopeUI();
+      renderQuestionsDOM();
+      renderNavigatorDOM();
+      updateAllCardsVisuals();
+      updateResultBanner();
+    });
+
+    elBtnClearSearch.addEventListener("click", () => {
+      state.searchQuery = "";
+      elSearchInput.value = "";
+      elBtnClearSearch.classList.remove("visible");
+      buildSession();
+      updateModeAndScopeUI();
+      renderQuestionsDOM();
+      renderNavigatorDOM();
+      updateAllCardsVisuals();
+      updateResultBanner();
+      elSearchInput.focus();
+    });
+
+    elBtnSubmitBottom.addEventListener("click", handleSubmitTest);
+
+    elBtnReset.addEventListener("click", () => {
+      startNewAttempt();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    window.addEventListener("scroll", () => {
+      elBtnScrollTop.classList.toggle("visible", window.scrollY > 360);
+    }, { passive: true });
+
+    elBtnScrollTop.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    // Initialize
+    startNewAttempt();
+  </script>
+</body>
+</html>
